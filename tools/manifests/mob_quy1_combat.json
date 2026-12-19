@@ -1,0 +1,631 @@
+{
+ "entity": "mob_quy1_combat",
+ "source": "tham-khao/smallDemon/Quy1Component.png",
+ "sha256": "fb62f886813c299c1faf4e8d69ad0ae99892beb056aaa46d53a88ceb7f86845c",
+ "out_dir": "unity/Assets/_Game/Art/Derived/MobQuy1Combat",
+ "preview_dir": "C:/Users/haoqu/AppData/Local/Temp/claude/s/753401587368/scratchpad/mobs",
+ "ppu": 165,
+ "min_speck": 20,
+ "foot_band": 6,
+ "row_pivot": false,
+ "background": {
+  "mode": "model",
+  "neighbor_tol": 14,
+  "model_tol": 7,
+  "smooth": 30,
+  "hole_min": 12,
+  "hole_tol": 6,
+  "global_tol": 12,
+  "hole_ref_tol": 6,
+  "ref": [
+   27,
+   31,
+   34
+  ]
+ },
+ "frames": [
+  {
+   "name": "ready",
+   "rect": [
+    30,
+    458,
+    202,
+    258
+   ],
+   "line_out": [
+    [
+     67,
+     458,
+     70,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     135,
+     458,
+     138,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     181,
+     458,
+     184,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     227,
+     458,
+     230,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     30,
+     500,
+     232,
+     503,
+     62,
+     "brighter"
+    ],
+    [
+     30,
+     545,
+     232,
+     548,
+     62,
+     "brighter"
+    ],
+    [
+     30,
+     591,
+     232,
+     594,
+     62,
+     "brighter"
+    ],
+    [
+     30,
+     636,
+     232,
+     639,
+     62,
+     "brighter"
+    ],
+    [
+     30,
+     682,
+     232,
+     685,
+     62,
+     "brighter"
+    ]
+   ],
+   "pivotPx": [
+    103,
+    258
+   ]
+  },
+  {
+   "name": "claw_slash",
+   "rect": [
+    232,
+    458,
+    268,
+    258
+   ],
+   "mask_out": [
+    [
+     470,
+     668,
+     500,
+     716
+    ]
+   ],
+   "line_out": [
+    [
+     274,
+     458,
+     277,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     319,
+     458,
+     322,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     365,
+     458,
+     368,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     411,
+     458,
+     414,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     457,
+     458,
+     460,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     232,
+     500,
+     500,
+     503,
+     62,
+     "brighter"
+    ],
+    [
+     232,
+     545,
+     500,
+     548,
+     62,
+     "brighter"
+    ],
+    [
+     232,
+     591,
+     500,
+     594,
+     62,
+     "brighter"
+    ],
+    [
+     232,
+     636,
+     500,
+     639,
+     62,
+     "brighter"
+    ],
+    [
+     232,
+     682,
+     500,
+     685,
+     62,
+     "brighter"
+    ]
+   ],
+   "pivotPx": [
+    129,
+    258
+   ]
+  },
+  {
+   "name": "lunge_bite",
+   "rect": [
+    470,
+    458,
+    236,
+    258
+   ],
+   "mask_out": [
+    [
+     470,
+     500,
+     501,
+     662
+    ]
+   ],
+   "line_out": [
+    [
+     503,
+     458,
+     506,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     549,
+     458,
+     552,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     595,
+     458,
+     598,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     641,
+     458,
+     644,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     687,
+     458,
+     690,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     470,
+     500,
+     706,
+     503,
+     62,
+     "brighter"
+    ],
+    [
+     470,
+     545,
+     706,
+     548,
+     62,
+     "brighter"
+    ],
+    [
+     470,
+     591,
+     706,
+     594,
+     62,
+     "brighter"
+    ],
+    [
+     470,
+     636,
+     706,
+     639,
+     62,
+     "brighter"
+    ],
+    [
+     470,
+     682,
+     706,
+     685,
+     62,
+     "brighter"
+    ]
+   ],
+   "pivotPx": [
+    51,
+    258
+   ]
+  },
+  {
+   "name": "fireball_cast",
+   "rect": [
+    706,
+    458,
+    270,
+    258
+   ],
+   "line_out": [
+    [
+     733,
+     458,
+     736,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     779,
+     458,
+     782,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     823,
+     458,
+     826,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     869,
+     458,
+     872,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     916,
+     458,
+     919,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     961,
+     458,
+     964,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     706,
+     500,
+     976,
+     503,
+     62,
+     "brighter"
+    ],
+    [
+     706,
+     545,
+     976,
+     548,
+     62,
+     "brighter"
+    ],
+    [
+     706,
+     591,
+     976,
+     594,
+     62,
+     "brighter"
+    ],
+    [
+     706,
+     636,
+     976,
+     639,
+     62,
+     "brighter"
+    ],
+    [
+     706,
+     682,
+     976,
+     685,
+     62,
+     "brighter"
+    ]
+   ],
+   "pivotPx": [
+    61,
+    258
+   ]
+  },
+  {
+   "name": "hurt",
+   "rect": [
+    976,
+    440,
+    142,
+    276
+   ],
+   "line_out": [
+    [
+     1008,
+     440,
+     1011,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     1053,
+     440,
+     1056,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     1099,
+     440,
+     1102,
+     716,
+     62,
+     "brighter"
+    ],
+    [
+     976,
+     455,
+     1118,
+     458,
+     62,
+     "brighter"
+    ],
+    [
+     976,
+     500,
+     1118,
+     503,
+     62,
+     "brighter"
+    ],
+    [
+     976,
+     545,
+     1118,
+     548,
+     62,
+     "brighter"
+    ],
+    [
+     976,
+     591,
+     1118,
+     594,
+     62,
+     "brighter"
+    ],
+    [
+     976,
+     636,
+     1118,
+     639,
+     62,
+     "brighter"
+    ],
+    [
+     976,
+     682,
+     1118,
+     685,
+     62,
+     "brighter"
+    ]
+   ],
+   "pivotPx": [
+    45,
+    276
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "ready",
+   "loop": true,
+   "frames": [
+    "ready"
+   ],
+   "durations": [
+    0.2
+   ]
+  },
+  {
+   "name": "claw_slash",
+   "loop": false,
+   "frames": [
+    "ready",
+    "claw_slash",
+    "claw_slash",
+    "ready"
+   ],
+   "durations": [
+    0.3,
+    0.1,
+    0.15,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 1,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 3,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "lunge_bite",
+   "loop": false,
+   "frames": [
+    "ready",
+    "lunge_bite",
+    "lunge_bite",
+    "ready"
+   ],
+   "durations": [
+    0.3,
+    0.1,
+    0.15,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 1,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 3,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "fireball_cast",
+   "loop": false,
+   "frames": [
+    "ready",
+    "fireball_cast",
+    "fireball_cast",
+    "ready"
+   ],
+   "durations": [
+    0.35,
+    0.12,
+    0.2,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 1,
+     "name": "fire"
+    },
+    {
+     "frame": 3,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "hurt",
+   "loop": false,
+   "frames": [
+    "hurt"
+   ],
+   "durations": [
+    0.25
+   ]
+  }
+ ]
+}

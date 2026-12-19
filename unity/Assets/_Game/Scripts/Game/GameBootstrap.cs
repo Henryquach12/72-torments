@@ -11,12 +11,14 @@ namespace Torments.Game
         public List<SpriteClipSet> heroSets = new List<SpriteClipSet>();
         public SpriteClipSet hgSwordSet;
         public SpriteClipSet bossSet;
+        public List<SpriteClipSet> mobSets = new List<SpriteClipSet>();
         public bool showTouchOnDesktop = true;
         [Tooltip("Chiều cao gươm Hộ giá tính theo chiều cao khung nhìn camera (tác giả: to bằng cả map)")]
         public float hgSwordViewHeights = 1.8f;
 
         public PlayerController Player { get; private set; }
         public LevelBuilder Level { get; private set; }
+        public FloorDirector Director { get; private set; }
 
         void Awake()
         {
@@ -25,6 +27,7 @@ namespace Torments.Game
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
             new GameObject("GameFeel").AddComponent<GameFeel>();
+            Enemy.SetupLayers();
 
             Level = new GameObject("Level").AddComponent<LevelBuilder>();
             Level.BuildDemoFloor();
@@ -43,12 +46,16 @@ namespace Torments.Game
             var touch = new GameObject("TouchControls").AddComponent<TouchControls>();
             touch.forceShow = showTouchOnDesktop && Application.isEditor;
             gameObject.AddComponent<DebugHud>().player = Player;
+            Director = new GameObject("FloorDirector").AddComponent<FloorDirector>();
+            Director.level = Level; Director.player = Player;
+            Director.mobSets.AddRange(mobSets); Director.bossSet = bossSet;
             if (SelfTest.Requested) gameObject.AddComponent<SelfTest>().p = Player;
         }
 
         PlayerController BuildPlayer(Vector2 pos)
         {
             var go = new GameObject("Player");
+            go.layer = Enemy.PlayerLayer;
             go.transform.position = pos;
             var rb = go.AddComponent<Rigidbody2D>();
             var col = go.AddComponent<CapsuleCollider2D>();
@@ -96,7 +103,6 @@ namespace Torments.Game
     {
         public PlayerController player;
         GUIStyle _s;
-        static readonly string[] WeaponNames = { "Kiếm dày", "Cung", "Hộ giá" };
 
         void OnGUI()
         {
@@ -110,8 +116,8 @@ namespace Torments.Game
             int bars = Mathf.RoundToInt(hp.max / 100f);
             for (int i = 1; i < bars; i++) GUI.DrawTexture(new Rect(u + u * 12 * i / bars, u, 1, u * 0.8f), Texture2D.whiteTexture);
             GUI.color = Color.white;
-            GUI.Label(new Rect(u, u * 2f, Screen.width - u * 2, u * 1.4f), $"Bình máu: {player.FlasksLeft}   Vũ khí: {WeaponNames[(int)player.weapon]}   Hộ giá: {(player.HgCooldownLeft > 0 ? player.HgCooldownLeft.ToString("0.0") + "s" : "dùng được")}", _s);
-            if (!player.Alive) GUI.Label(new Rect(Screen.width / 2 - u * 4, Screen.height / 2, u * 8, u * 2), "Đã chết", _s);
+            GUI.Label(new Rect(u, u * 2f, Screen.width - u * 2, u * 1.4f), Loc.T("hud.flasks", player.FlasksLeft) + "   " + Loc.T("hud.weapon", Loc.T("weapon." + (int)player.weapon)) + "   " + Loc.T("hud.hg", player.HgCooldownLeft > 0 ? player.HgCooldownLeft.ToString("0.0") + "s" : Loc.T("hud.hg_ready")) + (FloorDirector.I != null ? "   " + Loc.T("hud.revives", FloorDirector.I.RevivesLeft) : ""), _s);
+            if (!player.Alive) GUI.Label(new Rect(Screen.width / 2 - u * 4, Screen.height / 2, u * 8, u * 2), Loc.T("hud.dead"), _s);
         }
     }
 }

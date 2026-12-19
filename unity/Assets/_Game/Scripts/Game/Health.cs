@@ -13,6 +13,7 @@ namespace Torments.Game
         public bool bleed;
         public bool poison;
         public bool unblockable;    // đòn tất sát: khiên không đỡ được
+        public bool noParry;        // đỡ được nhưng không phản đòn được (đập cột, sóng đất, tia)
         public float knockback;
         public float stagger;       // giây bị khựng (phản đòn: boss khựng 0,6 giây)
         public Rarity tier;         // bậc vũ khí, để tính DoT

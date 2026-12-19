@@ -14,3 +14,7 @@
 # OS
 .DS_Store
 Thumbs.db
+
+# Build output của test lõi
+tests/CoreTests/bin/
+tests/CoreTests/obj/

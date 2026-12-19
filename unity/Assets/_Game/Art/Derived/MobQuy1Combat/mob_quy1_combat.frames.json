@@ -1,0 +1,249 @@
+{
+ "entity": "mob_quy1_combat",
+ "source": "tham-khao/smallDemon/Quy1Component.png",
+ "sha256": "fb62f886813c299c1faf4e8d69ad0ae99892beb056aaa46d53a88ceb7f86845c",
+ "ppu": 165,
+ "frames": {
+  "ready": {
+   "file": "ready.png",
+   "rect": [
+    30,
+    458,
+    202,
+    258
+   ],
+   "size": [
+    202,
+    258
+   ],
+   "pivotPx": [
+    103,
+    258
+   ],
+   "flipX": false,
+   "keptRatio": 0.404,
+   "note": "",
+   "pivot": [
+    0.5099,
+    0.0
+   ]
+  },
+  "claw_slash": {
+   "file": "claw_slash.png",
+   "rect": [
+    232,
+    458,
+    268,
+    258
+   ],
+   "size": [
+    268,
+    258
+   ],
+   "pivotPx": [
+    129,
+    258
+   ],
+   "flipX": false,
+   "keptRatio": 0.363,
+   "note": "",
+   "pivot": [
+    0.4813,
+    0.0
+   ]
+  },
+  "lunge_bite": {
+   "file": "lunge_bite.png",
+   "rect": [
+    470,
+    458,
+    236,
+    258
+   ],
+   "size": [
+    236,
+    258
+   ],
+   "pivotPx": [
+    51,
+    258
+   ],
+   "flipX": false,
+   "keptRatio": 0.33,
+   "note": "",
+   "pivot": [
+    0.2161,
+    0.0
+   ]
+  },
+  "fireball_cast": {
+   "file": "fireball_cast.png",
+   "rect": [
+    706,
+    458,
+    270,
+    258
+   ],
+   "size": [
+    270,
+    258
+   ],
+   "pivotPx": [
+    61,
+    258
+   ],
+   "flipX": false,
+   "keptRatio": 0.39,
+   "note": "",
+   "pivot": [
+    0.2259,
+    0.0
+   ]
+  },
+  "hurt": {
+   "file": "hurt.png",
+   "rect": [
+    976,
+    440,
+    142,
+    276
+   ],
+   "size": [
+    142,
+    276
+   ],
+   "pivotPx": [
+    45,
+    276
+   ],
+   "flipX": false,
+   "keptRatio": 0.508,
+   "note": "",
+   "pivot": [
+    0.3169,
+    0.0
+   ]
+  }
+ },
+ "clips": [
+  {
+   "name": "ready",
+   "loop": true,
+   "frames": [
+    "ready"
+   ],
+   "durations": [
+    0.2
+   ]
+  },
+  {
+   "name": "claw_slash",
+   "loop": false,
+   "frames": [
+    "ready",
+    "claw_slash",
+    "claw_slash",
+    "ready"
+   ],
+   "durations": [
+    0.3,
+    0.1,
+    0.15,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 1,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 3,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "lunge_bite",
+   "loop": false,
+   "frames": [
+    "ready",
+    "lunge_bite",
+    "lunge_bite",
+    "ready"
+   ],
+   "durations": [
+    0.3,
+    0.1,
+    0.15,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 1,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 3,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "fireball_cast",
+   "loop": false,
+   "frames": [
+    "ready",
+    "fireball_cast",
+    "fireball_cast",
+    "ready"
+   ],
+   "durations": [
+    0.35,
+    0.12,
+    0.2,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 1,
+     "name": "fire"
+    },
+    {
+     "frame": 3,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "hurt",
+   "loop": false,
+   "frames": [
+    "hurt"
+   ],
+   "durations": [
+    0.25
+   ]
+  }
+ ],
+ "generatedBy": "tools/slice.py"
+}

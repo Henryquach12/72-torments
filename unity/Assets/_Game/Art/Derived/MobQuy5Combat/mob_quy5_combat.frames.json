@@ -1,0 +1,671 @@
+{
+ "entity": "mob_quy5_combat",
+ "source": "tham-khao/smallDemon/Quy5Component.png",
+ "sha256": "c871779c1361f9607de072e5b71b4980b872abb5c9952df975553f1416c25e0f",
+ "ppu": 85,
+ "frames": {
+  "claw_1": {
+   "file": "claw_1.png",
+   "rect": [
+    24,
+    219,
+    204,
+    124
+   ],
+   "size": [
+    204,
+    124
+   ],
+   "pivotPx": [
+    86,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.318,
+   "note": "",
+   "pivot": [
+    0.4216,
+    0.0
+   ]
+  },
+  "claw_2": {
+   "file": "claw_2.png",
+   "rect": [
+    231,
+    219,
+    226,
+    124
+   ],
+   "size": [
+    226,
+    124
+   ],
+   "pivotPx": [
+    109,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.286,
+   "note": "",
+   "pivot": [
+    0.4823,
+    0.0
+   ]
+  },
+  "claw_3": {
+   "file": "claw_3.png",
+   "rect": [
+    460,
+    219,
+    226,
+    124
+   ],
+   "size": [
+    226,
+    124
+   ],
+   "pivotPx": [
+    121,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.328,
+   "note": "",
+   "pivot": [
+    0.5354,
+    0.0
+   ]
+  },
+  "claw_4": {
+   "file": "claw_4.png",
+   "rect": [
+    689,
+    219,
+    226,
+    124
+   ],
+   "size": [
+    226,
+    124
+   ],
+   "pivotPx": [
+    128,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.44,
+   "note": "",
+   "pivot": [
+    0.5664,
+    0.0
+   ]
+  },
+  "claw_5": {
+   "file": "claw_5.png",
+   "rect": [
+    918,
+    219,
+    227,
+    124
+   ],
+   "size": [
+    227,
+    124
+   ],
+   "pivotPx": [
+    124,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.286,
+   "note": "",
+   "pivot": [
+    0.5463,
+    0.0
+   ]
+  },
+  "claw_6": {
+   "file": "claw_6.png",
+   "rect": [
+    1148,
+    219,
+    203,
+    124
+   ],
+   "size": [
+    203,
+    124
+   ],
+   "pivotPx": [
+    107,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.299,
+   "note": "",
+   "pivot": [
+    0.5271,
+    0.0
+   ]
+  },
+  "lunge_1": {
+   "file": "lunge_1.png",
+   "rect": [
+    231,
+    356,
+    226,
+    124
+   ],
+   "size": [
+    226,
+    124
+   ],
+   "pivotPx": [
+    129,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.258,
+   "note": "",
+   "pivot": [
+    0.5708,
+    0.0
+   ]
+  },
+  "lunge_2": {
+   "file": "lunge_2.png",
+   "rect": [
+    460,
+    356,
+    226,
+    124
+   ],
+   "size": [
+    226,
+    124
+   ],
+   "pivotPx": [
+    144,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.264,
+   "note": "",
+   "pivot": [
+    0.6372,
+    0.0
+   ]
+  },
+  "lunge_3": {
+   "file": "lunge_3.png",
+   "rect": [
+    689,
+    356,
+    226,
+    124
+   ],
+   "size": [
+    226,
+    124
+   ],
+   "pivotPx": [
+    130,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.392,
+   "note": "",
+   "pivot": [
+    0.5752,
+    0.0
+   ]
+  },
+  "lunge_4": {
+   "file": "lunge_4.png",
+   "rect": [
+    918,
+    356,
+    227,
+    124
+   ],
+   "size": [
+    227,
+    124
+   ],
+   "pivotPx": [
+    102,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.238,
+   "note": "",
+   "pivot": [
+    0.4493,
+    0.0
+   ]
+  },
+  "lunge_5": {
+   "file": "lunge_5.png",
+   "rect": [
+    1148,
+    356,
+    203,
+    124
+   ],
+   "size": [
+    203,
+    124
+   ],
+   "pivotPx": [
+    104,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.305,
+   "note": "",
+   "pivot": [
+    0.5123,
+    0.0
+   ]
+  },
+  "cast_1": {
+   "file": "cast_1.png",
+   "rect": [
+    231,
+    495,
+    226,
+    124
+   ],
+   "size": [
+    226,
+    124
+   ],
+   "pivotPx": [
+    96,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.301,
+   "note": "",
+   "pivot": [
+    0.4248,
+    0.0
+   ]
+  },
+  "cast_2": {
+   "file": "cast_2.png",
+   "rect": [
+    460,
+    495,
+    226,
+    124
+   ],
+   "size": [
+    226,
+    124
+   ],
+   "pivotPx": [
+    113,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.459,
+   "note": "",
+   "pivot": [
+    0.5,
+    0.0
+   ]
+  },
+  "cast_3": {
+   "file": "cast_3.png",
+   "rect": [
+    689,
+    495,
+    226,
+    124
+   ],
+   "size": [
+    226,
+    124
+   ],
+   "pivotPx": [
+    110,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.286,
+   "note": "",
+   "pivot": [
+    0.4867,
+    0.0
+   ]
+  },
+  "fireball": {
+   "file": "fireball.png",
+   "rect": [
+    918,
+    495,
+    227,
+    124
+   ],
+   "size": [
+    227,
+    124
+   ],
+   "pivotPx": [
+    147,
+    89
+   ],
+   "flipX": false,
+   "keptRatio": 0.138,
+   "note": "",
+   "pivot": [
+    0.6476,
+    0.2823
+   ]
+  },
+  "cast_5": {
+   "file": "cast_5.png",
+   "rect": [
+    1148,
+    495,
+    203,
+    124
+   ],
+   "size": [
+    203,
+    124
+   ],
+   "pivotPx": [
+    113,
+    124
+   ],
+   "flipX": false,
+   "keptRatio": 0.3,
+   "note": "",
+   "pivot": [
+    0.5567,
+    0.0
+   ]
+  },
+  "hurt_1": {
+   "file": "hurt_1.png",
+   "rect": [
+    231,
+    636,
+    226,
+    119
+   ],
+   "size": [
+    226,
+    119
+   ],
+   "pivotPx": [
+    112,
+    119
+   ],
+   "flipX": false,
+   "keptRatio": 0.317,
+   "note": "",
+   "pivot": [
+    0.4956,
+    0.0
+   ]
+  },
+  "hurt_2": {
+   "file": "hurt_2.png",
+   "rect": [
+    460,
+    636,
+    226,
+    119
+   ],
+   "size": [
+    226,
+    119
+   ],
+   "pivotPx": [
+    116,
+    119
+   ],
+   "flipX": false,
+   "keptRatio": 0.327,
+   "note": "",
+   "pivot": [
+    0.5133,
+    0.0
+   ]
+  },
+  "death_1": {
+   "file": "death_1.png",
+   "rect": [
+    689,
+    636,
+    226,
+    119
+   ],
+   "size": [
+    226,
+    119
+   ],
+   "pivotPx": [
+    111,
+    119
+   ],
+   "flipX": false,
+   "keptRatio": 0.297,
+   "note": "",
+   "pivot": [
+    0.4912,
+    0.0
+   ]
+  },
+  "death_2": {
+   "file": "death_2.png",
+   "rect": [
+    918,
+    636,
+    227,
+    119
+   ],
+   "size": [
+    227,
+    119
+   ],
+   "pivotPx": [
+    110,
+    119
+   ],
+   "flipX": false,
+   "keptRatio": 0.273,
+   "note": "",
+   "pivot": [
+    0.4846,
+    0.0
+   ]
+  },
+  "death_3": {
+   "file": "death_3.png",
+   "rect": [
+    1148,
+    636,
+    203,
+    119
+   ],
+   "size": [
+    203,
+    119
+   ],
+   "pivotPx": [
+    103,
+    119
+   ],
+   "flipX": false,
+   "keptRatio": 0.265,
+   "note": "",
+   "pivot": [
+    0.5074,
+    0.0
+   ]
+  }
+ },
+ "clips": [
+  {
+   "name": "ready",
+   "loop": true,
+   "frames": [
+    "claw_1"
+   ],
+   "durations": [
+    0.2
+   ]
+  },
+  {
+   "name": "claw_slash",
+   "loop": false,
+   "frames": [
+    "claw_1",
+    "claw_2",
+    "claw_3",
+    "claw_4",
+    "claw_5",
+    "claw_6"
+   ],
+   "durations": [
+    0.12,
+    0.14,
+    0.07,
+    0.1,
+    0.12,
+    0.15
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 4,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 5,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "lunge_bite",
+   "loop": false,
+   "frames": [
+    "claw_1",
+    "lunge_1",
+    "lunge_2",
+    "lunge_3",
+    "lunge_4",
+    "lunge_5"
+   ],
+   "durations": [
+    0.1,
+    0.18,
+    0.07,
+    0.1,
+    0.12,
+    0.15
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 4,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 5,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "fireball_cast",
+   "loop": false,
+   "frames": [
+    "cast_1",
+    "cast_2",
+    "cast_3",
+    "cast_5"
+   ],
+   "durations": [
+    0.15,
+    0.3,
+    0.12,
+    0.2
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 2,
+     "name": "fire"
+    },
+    {
+     "frame": 3,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "fireball_fly",
+   "loop": true,
+   "frames": [
+    "fireball"
+   ],
+   "durations": [
+    0.1
+   ]
+  },
+  {
+   "name": "hurt",
+   "loop": false,
+   "frames": [
+    "hurt_1",
+    "hurt_2"
+   ],
+   "durations": [
+    0.1,
+    0.15
+   ]
+  },
+  {
+   "name": "death",
+   "loop": false,
+   "frames": [
+    "hurt_1",
+    "hurt_2",
+    "death_1",
+    "death_2",
+    "death_3"
+   ],
+   "durations": [
+    0.1,
+    0.12,
+    0.15,
+    0.3,
+    0.5
+   ]
+  }
+ ],
+ "generatedBy": "tools/slice.py"
+}

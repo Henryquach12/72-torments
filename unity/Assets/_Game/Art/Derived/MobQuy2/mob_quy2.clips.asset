@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075e5d92d089c7f33ac5a1c41d57e45b, type: 3}
+  m_Name: mob_quy2.clips
+  m_EditorClassIdentifier: Torments.Game::Torments.Game.SpriteClipSet
+  entity: mob_quy2
+  clips:
+  - name: idle
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 8ff180c866c09b9c7a2611de53c9fc6d, type: 3}
+    - {fileID: 21300000, guid: bcea4fa1fcb4f2b17941f4d7fb10bc7d, type: 3}
+    - {fileID: 21300000, guid: b7f66f8699026e90e926c0c09dc55438, type: 3}
+    - {fileID: 21300000, guid: d7673185e0779c06b95fabf0123c0b6a, type: 3}
+    - {fileID: 21300000, guid: 419e3d567a3998e4081a74692e1dec6b, type: 3}
+    - {fileID: 21300000, guid: 6651fac4ff3a9be49824b55e1cedad52, type: 3}
+    durations:
+    - 0.12
+    - 0.12
+    - 0.12
+    - 0.12
+    - 0.12
+    - 0.12
+    events: []
+  - name: walk
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 9a5e5720529d57520a01db51a567c74d, type: 3}
+    - {fileID: 21300000, guid: 1d99989743bdeb2f39fe97f008680883, type: 3}
+    - {fileID: 21300000, guid: 057d2fd01aac19907b9b459cb529cd5f, type: 3}
+    - {fileID: 21300000, guid: 7e39f0e65489c49ea9b1fb58cbf00e49, type: 3}
+    - {fileID: 21300000, guid: c6622668558016b08a5ab767479d272e, type: 3}
+    - {fileID: 21300000, guid: 012d4b5735f54967c80eb6ddc2b36a9a, type: 3}
+    durations:
+    - 0.1
+    - 0.1
+    - 0.1
+    - 0.1
+    - 0.1
+    - 0.1
+    events: []
+  - name: jump_up
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 93bfae110a40fc29ab559bdaa1ab66e5, type: 3}
+    - {fileID: 21300000, guid: cd1b3181a7c5312f783d0659bdd1dbef, type: 3}
+    - {fileID: 21300000, guid: 18ec5ab730dbd33188ca6508c9a23169, type: 3}
+    durations:
+    - 0.07
+    - 0.07
+    - 0.1
+    events: []
+  - name: jump_apex
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 91f2793cdc74cbd3e9e9bb80f5213f70, type: 3}
+    durations:
+    - 0.12
+    events: []
+  - name: jump_fall
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 91f2793cdc74cbd3e9e9bb80f5213f70, type: 3}
+    durations:
+    - 0.12
+    events: []
+  - name: land
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: f5a166d7118bb32a6a984a6774c0a59e, type: 3}
+    - {fileID: 21300000, guid: 1d743a4a468972bdf97d8998fdac990b, type: 3}
+    durations:
+    - 0.08
+    - 0.1
+    events: []
+  - name: dash
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 6461644185b3611dd8d686172ce80906, type: 3}
+    - {fileID: 21300000, guid: 0b050444b9f6ce42e8e6ed619841cd2f, type: 3}
+    - {fileID: 21300000, guid: 2bf1f54b51e2883f4b083c61976a9a40, type: 3}
+    - {fileID: 21300000, guid: 1db87484a4cfd0aff9307c0f059e419b, type: 3}
+    - {fileID: 21300000, guid: 0a4e97dc9eeb3085d8396109676b65e8, type: 3}
+    durations:
+    - 0.06
+    - 0.06
+    - 0.06
+    - 0.06
+    - 0.06
+    events: []
+  - name: lunge
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 93bfae110a40fc29ab559bdaa1ab66e5, type: 3}
+    - {fileID: 21300000, guid: 6461644185b3611dd8d686172ce80906, type: 3}
+    - {fileID: 21300000, guid: 0b050444b9f6ce42e8e6ed619841cd2f, type: 3}
+    - {fileID: 21300000, guid: 2bf1f54b51e2883f4b083c61976a9a40, type: 3}
+    - {fileID: 21300000, guid: 1db87484a4cfd0aff9307c0f059e419b, type: 3}
+    - {fileID: 21300000, guid: 0a4e97dc9eeb3085d8396109676b65e8, type: 3}
+    - {fileID: 21300000, guid: 8ff180c866c09b9c7a2611de53c9fc6d, type: 3}
+    durations:
+    - 0.3
+    - 0.06
+    - 0.06
+    - 0.06
+    - 0.06
+    - 0.08
+    - 0.25
+    events:
+    - frame: 0
+      name: windup
+    - frame: 2
+      name: hitbox_on
+    - frame: 5
+      name: hitbox_off
+    - frame: 6
+      name: recover

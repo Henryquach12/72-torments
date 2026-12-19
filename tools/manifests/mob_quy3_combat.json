@@ -1,0 +1,201 @@
+{
+ "entity": "mob_quy3_combat",
+ "source": "tham-khao/smallDemon/Quy3Component.png",
+ "sha256": "564a0dab7cafa3b6d135a723f6e8f2ab3098d30b7ce856ffe711d14ed6a79f72",
+ "out_dir": "unity/Assets/_Game/Art/Derived/MobQuy3Combat",
+ "preview_dir": "C:/Users/haoqu/AppData/Local/Temp/claude/s/753401587368/scratchpad/mobs",
+ "ppu": 116,
+ "min_speck": 20,
+ "foot_band": 6,
+ "row_pivot": false,
+ "background": {
+  "mode": "model",
+  "neighbor_tol": 45,
+  "model_tol": 7,
+  "smooth": 30,
+  "hole_min": 60,
+  "hole_tol": 5,
+  "gray_bg": {
+   "lum": [
+    28,
+    90
+   ],
+   "sat_max": 3
+  }
+ },
+ "frames": [
+  {
+   "name": "ready",
+   "rect": [
+    30,
+    503,
+    210,
+    231
+   ],
+   "pivotPx": [
+    104,
+    225
+   ]
+  },
+  {
+   "name": "claw_slash",
+   "rect": [
+    240,
+    503,
+    228,
+    231
+   ],
+   "pivotPx": [
+    120,
+    226
+   ]
+  },
+  {
+   "name": "lunge_bite",
+   "rect": [
+    468,
+    503,
+    212,
+    231
+   ],
+   "pivotPx": [
+    77,
+    225
+   ]
+  },
+  {
+   "name": "magic_charge",
+   "rect": [
+    680,
+    503,
+    230,
+    231
+   ],
+   "pivotPx": [
+    93,
+    226
+   ]
+  },
+  {
+   "name": "fireball_cast",
+   "rect": [
+    910,
+    503,
+    238,
+    231
+   ],
+   "pivotPx": [
+    66,
+    226
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "ready",
+   "loop": true,
+   "frames": [
+    "ready"
+   ],
+   "durations": [
+    0.2
+   ]
+  },
+  {
+   "name": "claw_slash",
+   "loop": false,
+   "frames": [
+    "ready",
+    "claw_slash",
+    "claw_slash",
+    "ready"
+   ],
+   "durations": [
+    0.3,
+    0.1,
+    0.15,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 1,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 3,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "lunge_bite",
+   "loop": false,
+   "frames": [
+    "ready",
+    "lunge_bite",
+    "lunge_bite",
+    "ready"
+   ],
+   "durations": [
+    0.3,
+    0.1,
+    0.15,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 1,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 3,
+     "name": "recover"
+    }
+   ]
+  },
+  {
+   "name": "fireball_cast",
+   "loop": false,
+   "frames": [
+    "magic_charge",
+    "fireball_cast",
+    "ready"
+   ],
+   "durations": [
+    0.45,
+    0.25,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 1,
+     "name": "fire"
+    },
+    {
+     "frame": 2,
+     "name": "recover"
+    }
+   ]
+  }
+ ]
+}

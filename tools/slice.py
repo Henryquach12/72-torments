@@ -43,6 +43,8 @@ def build_mask(cell, bg_cfg):
     border = [px[x, 0] for x in range(w)] + [px[x, h - 1] for x in range(w)] + \
              [px[0, y] for y in range(h)] + [px[w - 1, y] for y in range(h)]
     ref = tuple(sorted(c[i] for c in border)[len(border) // 2] for i in range(3))  # trung vị mép
+    if bg_cfg.get("ref"):   # màu nền chỉ định (khi mép ô lẫn nền ngoài khung / hình chạm mép)
+        ref = tuple(bg_cfg["ref"])
     extra = [tuple(c) for c in bg_cfg.get("extra_bg", [])]  # màu nền phụ (vd bóng đổ)
 
     # Mô hình nền: nội suy màu mép trái/phải (theo hàng) và mép trên/dưới (theo cột), đã làm mượt.
@@ -67,7 +69,15 @@ def build_mask(cell, bg_cfg):
             vt = [top[x][j] * (1 - v) + bot[x][j] * v for j in range(3)]
             return [(hz[j] + vt[j]) / 2 for j in range(3)]
 
+    # gray_bg: nền lưới (ô vuông + đường kẻ xám). Pixel xám ít bão hòa có độ sáng trong khoảng [lo, hi] coi là
+    # nền; viền đen của nhân vật (tối hơn lo) chặn đường loang nên thân bên trong không bị ăn. Chỉ đổi alpha.
+    gray = bg_cfg.get("gray_bg")
+
     def is_bgish(c, x=None, y=None):
+        if gray:
+            L = (c[0] * 299 + c[1] * 587 + c[2] * 114) // 1000
+            if gray["lum"][0] <= L <= gray["lum"][1] and max(c) - min(c) <= gray.get("sat_max", 14):
+                return True
         if model is not None and x is not None:
             if cdist(c, model(x, y)) <= bg_cfg.get("model_tol", 7):
                 return True
@@ -126,7 +136,9 @@ def build_mask(cell, bg_cfg):
         for yy in range(h):
             for xx in range(w):
                 i = yy * w + xx
-                if not bg[i] and cdist(px[xx, yy], model(xx, yy)) <= tight:
+                # hole_ref_tol: thêm phép so với màu nền trung vị ở mép (khi hình chạm mép làm lệch mô hình nền)
+                if not bg[i] and (cdist(px[xx, yy], model(xx, yy)) <= tight or
+                                  cdist(px[xx, yy], ref) <= bg_cfg.get("hole_ref_tol", -1)):
                     cand[i] = 1
         seen = bytearray(w * h)
         for start in range(w * h):
@@ -340,6 +352,8 @@ def main():
         for lo in fr.get("line_out", []):
             mx0, my0, mx1, my1, lum_keep = lo[:5]
             brighter = len(lo) > 5 and lo[5] == "brighter"
+            sat_lim = lo[6] if len(lo) > 6 else 32   # tham số thứ 7 tùy chọn: độ bão hòa tối đa của đường kẻ
+            dn = lo[7] if len(lo) > 7 else 3         # tham số thứ 8 tùy chọn: khoảng cách pixel so sánh hai bên
             horiz = (mx1 - mx0) >= (my1 - my0)
             for yy in range(max(0, my0 - y), min(h, my1 - y)):
                 for xx in range(max(0, mx0 - x), min(w, mx1 - x)):
@@ -348,13 +362,13 @@ def main():
                     if L >= lum_keep:
                         continue
                     if brighter:
-                        if max(c) - min(c) > 32:   # đường kẻ xám, ít bão hòa; chi tiết màu vẽ đè thì giữ
+                        if max(c) - min(c) > sat_lim:   # đường kẻ xám, ít bão hòa; chi tiết màu vẽ đè thì giữ
                             continue
                         sx, sy = x + xx, y + yy
                         if horiz:
-                            n1, n2 = (sx, max(0, sy - 3)), (sx, min(img.height - 1, sy + 3))
+                            n1, n2 = (sx, max(0, sy - dn)), (sx, min(img.height - 1, sy + dn))
                         else:
-                            n1, n2 = (max(0, sx - 3), sy), (min(img.width - 1, sx + 3), sy)
+                            n1, n2 = (max(0, sx - dn), sy), (min(img.width - 1, sx + dn), sy)
                         if L <= max(lumf(img.getpixel(n1)), lumf(img.getpixel(n2))) + 6:
                             continue
                     bg[yy * w + xx] = 1

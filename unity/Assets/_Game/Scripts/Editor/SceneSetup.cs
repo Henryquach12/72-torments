@@ -28,9 +28,15 @@ namespace Torments.EditorTools
             }
             boot.hgSwordSet = FindSet("hg_sword");
             boot.bossSet = FindSet("marbas");
+            foreach (var guid in AssetDatabase.FindAssets("t:SpriteClipSet"))
+            {
+                var s = AssetDatabase.LoadAssetAtPath<SpriteClipSet>(AssetDatabase.GUIDToAssetPath(guid));
+                if (s != null && s.entity != null && s.entity.StartsWith("mob_")) boot.mobSets.Add(s);
+            }
+            boot.mobSets.Sort((a, b) => string.CompareOrdinal(a.entity, b.entity));
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
-            Debug.Log($"[Torments] Scene demo: {ScenePath}, {boot.heroSets.Count} bộ clip nhân vật, kiếm Hộ giá: {(boot.hgSwordSet != null)}, boss: {(boot.bossSet != null)}");
+            Debug.Log($"[Torments] Scene demo: {ScenePath}, {boot.heroSets.Count} bộ clip nhân vật, kiếm Hộ giá: {(boot.hgSwordSet != null)}, boss: {(boot.bossSet != null)}, quái nhỏ: {boot.mobSets.Count}");
         }
 
         static SpriteClipSet FindSet(string entity)
@@ -80,6 +86,20 @@ namespace Torments.EditorTools
                 options = BuildOptions.Development
             });
             Debug.Log($"[Torments] Build Linux: {report.summary.result}, lỗi {report.summary.totalErrors}");
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) EditorApplication.Exit(1);
+        }
+
+        // Dòng lệnh: -executeMethod Torments.EditorTools.SceneSetup.BuildWindowsTest (máy dev Windows)
+        public static void BuildWindowsTest()
+        {
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
+                locationPathName = "Builds/win/72torments.exe",
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.Development
+            });
+            Debug.Log($"[Torments] Build Windows: {report.summary.result}, lỗi {report.summary.totalErrors}");
             if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) EditorApplication.Exit(1);
         }
 

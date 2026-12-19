@@ -340,3 +340,11 @@ Thước đo tỉ lệ: chiều cao từ đỉnh vòng hào quang tới gót ch�
 - Kiếm ốm cầm tay ở bậc Huyền thoại: chỉ có biểu tượng.
 - Ngoại hình theo áo giáp, giày: vẫn chỉ có biểu tượng.
 - Khung hồi phục sau khi đỡ đòn, choáng khi bị phá khiên.
+
+## 6. Bổ sung 19/12/2026 (quỷ nhỏ `smallDemon/`)
+
+Chi tiết ở `review-quy-nho.md`. Tóm tắt:
+- 14 file, 7 con (Quy1–Quy7), đều nền đục, có watermark ngôi sao góc phải dưới. Quy2/4/6/7Component **trùng byte** với sheet chính. Quy1, Quy3, Quy5 có Component thật (mảnh rig + tư thế chiến đấu, cỡ khác sheet chính).
+- Đã cắt 10 entity, 185 khung, fidelity 185/185: mob_quy1, mob_quy2 (cũ, cắt lại khớp pixel), mob_quy1_combat, mob_quy3, mob_quy3_combat, mob_quy4, mob_quy5, mob_quy5_combat, mob_quy6, mob_quy7.
+- **Thiếu:** Quy4, Quy6, Quy7 không có idle/walk/jump; Quy1, Quy2, Quy3 không có khung chết (Quy1, Quy3 bị watermark đè khung chết); đạn cầu lửa rời chỉ có ở Quy4, Quy5. Xử lý bằng tween/hạt trong code, không vẽ.
+- `tham-khao/MainChar/Thanhkiemtrieuhoituhopahp.png` (nguồn của `hg_sword.json`) không còn trong thư mục, cần tác giả kiểm tra.

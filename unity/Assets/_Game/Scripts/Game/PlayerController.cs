@@ -408,7 +408,7 @@ namespace Torments.Game
             bool fromFront = Mathf.Sign(info.source.x - transform.position.x) == Facing;
             if (_state == PState.Block && fromFront && !info.unblockable)
             {
-                if (InParryWindow)
+                if (InParryWindow && !info.noParry)
                 {
                     // Phản đòn: không mất máu, kẻ đánh bị khựng và ăn nhát phản 150% đòn Kiếm dày.
                     PlayAny(true, "parry", "block_hold");

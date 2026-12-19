@@ -70,8 +70,8 @@ namespace Torments.Game
             {
                 new LedgeSpec(15, 3.0f, 1.1f), new LedgeSpec(22, 2.5f, 1.3f), new LedgeSpec(28, 3.0f, 1.0f),
                 new LedgeSpec(43, 3.0f, 1.2f), new LedgeSpec(50, 2.5f, 1.0f), new LedgeSpec(56, 3.5f, 1.3f),
-                // đấu trường boss: 2 gờ hai bên + 1 gờ giữa cao hơn để né sóng đất
-                new LedgeSpec(72, 3.0f, 1.2f), new LedgeSpec(79, 3.0f, 1.8f), new LedgeSpec(86, 3.0f, 1.2f),
+                // đấu trường boss: 2 gờ hai bên + 1 gờ giữa cao 1,6 (đỉnh nhảy ≈1,76) để né lao khiên và tia
+                new LedgeSpec(72, 3.0f, 1.2f), new LedgeSpec(79, 3.0f, 1.6f), new LedgeSpec(86, 3.0f, 1.2f),
             };
             foreach (var l in ledges) Ledge(l);
 

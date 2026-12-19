@@ -1,0 +1,462 @@
+{
+ "entity": "mob_quy5",
+ "source": "tham-khao/smallDemon/Quy5.png",
+ "sha256": "27f9646774ad42b24aaa119b5bb95539c22bf7ccb45530a6d8668cce6abbf25b",
+ "out_dir": "unity/Assets/_Game/Art/Derived/MobQuy5",
+ "preview_dir": "C:/Users/haoqu/AppData/Local/Temp/claude/s/753401587368/scratchpad/mobs",
+ "ppu": 90,
+ "min_speck": 20,
+ "foot_band": 6,
+ "row_pivot": false,
+ "background": {
+  "mode": "model",
+  "neighbor_tol": 6,
+  "model_tol": 7,
+  "smooth": 30,
+  "hole_min": 60,
+  "hole_tol": 5,
+  "global_tol": 10
+ },
+ "drop_detached_shadow_px": 14,
+ "frames": [
+  {
+   "name": "idle_1",
+   "rect": [
+    160,
+    8,
+    190,
+    197
+   ],
+   "pivotPx": [
+    66,
+    190
+   ]
+  },
+  {
+   "name": "idle_2",
+   "rect": [
+    350,
+    8,
+    195,
+    197
+   ],
+   "pivotPx": [
+    72,
+    190
+   ]
+  },
+  {
+   "name": "idle_3",
+   "rect": [
+    545,
+    8,
+    197,
+    197
+   ],
+   "pivotPx": [
+    72,
+    190
+   ]
+  },
+  {
+   "name": "idle_4",
+   "rect": [
+    742,
+    8,
+    203,
+    197
+   ],
+   "pivotPx": [
+    74,
+    190
+   ]
+  },
+  {
+   "name": "idle_5",
+   "rect": [
+    945,
+    8,
+    205,
+    197
+   ],
+   "pivotPx": [
+    76,
+    190
+   ]
+  },
+  {
+   "name": "idle_6",
+   "rect": [
+    1150,
+    8,
+    226,
+    197
+   ],
+   "pivotPx": [
+    76,
+    190
+   ]
+  },
+  {
+   "name": "walk_1",
+   "rect": [
+    160,
+    208,
+    202,
+    180
+   ],
+   "pivotPx": [
+    58,
+    173
+   ]
+  },
+  {
+   "name": "walk_2",
+   "rect": [
+    362,
+    208,
+    203,
+    180
+   ],
+   "pivotPx": [
+    55,
+    174
+   ]
+  },
+  {
+   "name": "walk_3",
+   "rect": [
+    565,
+    208,
+    191,
+    180
+   ],
+   "pivotPx": [
+    46,
+    175
+   ]
+  },
+  {
+   "name": "walk_4",
+   "rect": [
+    756,
+    208,
+    202,
+    180
+   ],
+   "pivotPx": [
+    55,
+    173
+   ]
+  },
+  {
+   "name": "walk_5",
+   "rect": [
+    958,
+    208,
+    204,
+    180
+   ],
+   "pivotPx": [
+    56,
+    171
+   ]
+  },
+  {
+   "name": "walk_6",
+   "rect": [
+    1162,
+    208,
+    214,
+    180
+   ],
+   "pivotPx": [
+    53,
+    173
+   ]
+  },
+  {
+   "name": "jump_1",
+   "rect": [
+    160,
+    388,
+    205,
+    204
+   ],
+   "pivotPx": [
+    85,
+    185
+   ]
+  },
+  {
+   "name": "jump_2",
+   "rect": [
+    365,
+    388,
+    190,
+    204
+   ],
+   "pivotPx": [
+    71,
+    188
+   ]
+  },
+  {
+   "name": "jump_3",
+   "rect": [
+    555,
+    388,
+    205,
+    204
+   ],
+   "pivotPx": [
+    79,
+    150
+   ]
+  },
+  {
+   "name": "jump_4",
+   "rect": [
+    760,
+    388,
+    203,
+    204
+   ],
+   "pivotPx": [
+    84,
+    183
+   ]
+  },
+  {
+   "name": "jump_5",
+   "rect": [
+    963,
+    388,
+    200,
+    204
+   ],
+   "pivotPx": [
+    74,
+    185
+   ]
+  },
+  {
+   "name": "jump_6",
+   "rect": [
+    1163,
+    388,
+    213,
+    204
+   ],
+   "pivotPx": [
+    79,
+    185
+   ]
+  },
+  {
+   "name": "dash_1",
+   "rect": [
+    160,
+    595,
+    178,
+    169
+   ],
+   "pivotPx": [
+    38,
+    159
+   ]
+  },
+  {
+   "name": "dash_2",
+   "rect": [
+    338,
+    595,
+    202,
+    169
+   ],
+   "pivotPx": [
+    49,
+    159
+   ]
+  },
+  {
+   "name": "dash_3",
+   "rect": [
+    540,
+    595,
+    200,
+    169
+   ],
+   "pivotPx": [
+    37,
+    159
+   ]
+  },
+  {
+   "name": "dash_4",
+   "rect": [
+    740,
+    595,
+    205,
+    169
+   ],
+   "pivotPx": [
+    41,
+    159
+   ]
+  },
+  {
+   "name": "dash_5",
+   "rect": [
+    945,
+    595,
+    201,
+    169
+   ],
+   "pivotPx": [
+    43,
+    156
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "loop": true,
+   "frames": [
+    "idle_1",
+    "idle_2",
+    "idle_3",
+    "idle_4",
+    "idle_5",
+    "idle_6"
+   ],
+   "durations": [
+    0.14,
+    0.14,
+    0.14,
+    0.14,
+    0.14,
+    0.14
+   ]
+  },
+  {
+   "name": "walk",
+   "loop": true,
+   "frames": [
+    "walk_1",
+    "walk_2",
+    "walk_3",
+    "walk_4",
+    "walk_5",
+    "walk_6"
+   ],
+   "durations": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "jump_up",
+   "loop": false,
+   "frames": [
+    "jump_1",
+    "jump_2",
+    "jump_3"
+   ],
+   "durations": [
+    0.08,
+    0.07,
+    0.1
+   ]
+  },
+  {
+   "name": "jump_apex",
+   "loop": true,
+   "frames": [
+    "jump_3"
+   ],
+   "durations": [
+    0.12
+   ]
+  },
+  {
+   "name": "jump_fall",
+   "loop": true,
+   "frames": [
+    "jump_4"
+   ],
+   "durations": [
+    0.12
+   ]
+  },
+  {
+   "name": "land",
+   "loop": false,
+   "frames": [
+    "jump_5",
+    "jump_6"
+   ],
+   "durations": [
+    0.08,
+    0.1
+   ]
+  },
+  {
+   "name": "dash",
+   "loop": true,
+   "frames": [
+    "dash_3",
+    "dash_4",
+    "dash_5"
+   ],
+   "durations": [
+    0.06,
+    0.06,
+    0.06
+   ]
+  },
+  {
+   "name": "horn_charge",
+   "loop": false,
+   "frames": [
+    "dash_1",
+    "dash_2",
+    "dash_3",
+    "dash_4",
+    "dash_5",
+    "idle_1"
+   ],
+   "durations": [
+    0.3,
+    0.07,
+    0.07,
+    0.07,
+    0.08,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 4,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 5,
+     "name": "recover"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075e5d92d089c7f33ac5a1c41d57e45b, type: 3}
+  m_Name: mob_quy3_combat.clips
+  m_EditorClassIdentifier: Torments.Game::Torments.Game.SpriteClipSet
+  entity: mob_quy3_combat
+  clips:
+  - name: ready
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 1b3b605b18f732645a0a98f510501827, type: 3}
+    durations:
+    - 0.2
+    events: []
+  - name: claw_slash
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 1b3b605b18f732645a0a98f510501827, type: 3}
+    - {fileID: 21300000, guid: 0ec9868d8782589498dd522a76626140, type: 3}
+    - {fileID: 21300000, guid: 0ec9868d8782589498dd522a76626140, type: 3}
+    - {fileID: 21300000, guid: 1b3b605b18f732645a0a98f510501827, type: 3}
+    durations:
+    - 0.3
+    - 0.1
+    - 0.15
+    - 0.25
+    events:
+    - frame: 0
+      name: windup
+    - frame: 1
+      name: hitbox_on
+    - frame: 2
+      name: hitbox_off
+    - frame: 3
+      name: recover
+  - name: lunge_bite
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 1b3b605b18f732645a0a98f510501827, type: 3}
+    - {fileID: 21300000, guid: 7bb670d9272455a4ab66b5cc502b473a, type: 3}
+    - {fileID: 21300000, guid: 7bb670d9272455a4ab66b5cc502b473a, type: 3}
+    - {fileID: 21300000, guid: 1b3b605b18f732645a0a98f510501827, type: 3}
+    durations:
+    - 0.3
+    - 0.1
+    - 0.15
+    - 0.25
+    events:
+    - frame: 0
+      name: windup
+    - frame: 1
+      name: hitbox_on
+    - frame: 2
+      name: hitbox_off
+    - frame: 3
+      name: recover
+  - name: fireball_cast
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 0f3d8d5547631c44d95dfc6ed4f1a4bb, type: 3}
+    - {fileID: 21300000, guid: 551f67d02faa1844ea184e258a7561f7, type: 3}
+    - {fileID: 21300000, guid: 1b3b605b18f732645a0a98f510501827, type: 3}
+    durations:
+    - 0.45
+    - 0.25
+    - 0.25
+    events:
+    - frame: 0
+      name: windup
+    - frame: 1
+      name: fire
+    - frame: 2
+      name: recover
+  - name: hurt
+    loop: 0
+    frames: []
+    durations: []
+    events: []

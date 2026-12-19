@@ -34,6 +34,7 @@ static class Program
         TestShop();
         TestFloorFlow();
         TestSave();
+        TestFoes();
         Console.WriteLine($"{passes} đạt, {fails} lỗi");
         return fails == 0 ? 0 : 1;
     }
@@ -171,5 +172,22 @@ static class Program
         Check(fixedSave.Ash == 0 && fixedSave.Level == 666 && uids.Count == fixedSave.Inventory.Items.Count
               && fixedSave.Inventory.Equipped[1] == 0 && fixedSave.Inventory.NextUid > 5, "Sửa save hỏng khi đọc");
         Directory.Delete(dir, true);
+    }
+    static void TestFoes()
+    {
+        // Luật 2/3: đứng đổi đòn thì người chơi chết khi boss mới mất 2/3 máu.
+        double dps = Foes.PlayerDps(Rarity.Thuong, Rarity.Thuong, 1);
+        Near(dps, 242 + 167, 2, "DPS người chơi bậc Thường cấp 1");
+        double bossHp = Foes.BossHp(dps), playerHp = Rules.MaxBars(1, null) * Rules.HpPerBar;
+        double bossDps = Foes.BossDps(playerHp);
+        double playerDiesAt = playerHp / bossDps;               // giây
+        Near(dps * playerDiesAt / bossHp, 2.0 / 3.0, 1e-9, "Luật 2/3");
+        Near(Foes.BossHit(1200, 3, 1), 60, 1e-9, "Một đòn boss = dps × chu kỳ");
+        Check(Foes.FloorLevel(1) == 1 && Foes.FloorLevel(72) == 666, "Cấp theo tầng 1 và 72");
+        Check(Foes.FloorTier(7) == Rarity.CaoCap && Foes.FloorTier(6) == Rarity.Thuong, "Đồ đúng tầng 7 là Cao cấp");
+        double prev = 0; bool grow = true;
+        for (int f = 1; f <= 72; f++) { double h = Foes.BossHpForFloor(f); if (h <= prev || double.IsInfinity(h)) grow = false; prev = h; }
+        Check(grow, "Máu boss tăng dần qua 72 tầng, không tràn số");
+        Near(Foes.MobHp(Rarity.Thuong, 1), 320, 1e-9, "Máu quái nhỏ ≈ 3,2 đòn kiếm");
     }
 }

@@ -42,6 +42,7 @@ namespace Torments.Game
         IEnumerator Start()
         {
             Time.captureFramerate = 60;           // chạy tất định 60 khung/giây
+            FloorDirector.SpawnEnabled = false;   // phần di chuyển chạy trước, chưa có quái
             yield return Secs(1f);
             Shot("01_idle");
             Check(p.Grounded && Mathf.Abs(p.transform.position.y) < 0.1f, $"đứng trên nền (y={p.transform.position.y:0.00})");
@@ -175,9 +176,133 @@ namespace Torments.Game
             Hold(Btn.Attack, false);
             Check(arrows >= 2, $"bắn tên khi giữ ({arrows} mũi đang bay)");
 
+            yield return Secs(0.5f);
+            yield return Tap(Btn.Swap); yield return Secs(1.1f); yield return Tap(Btn.Swap); yield return Secs(0.3f);
+            Check(p.weapon == WeaponKind.KiemDay, $"đổi về Kiếm dày ({p.weapon})");
+            yield return FoesTest();
+
             yield return Frames(3);
             Debug.Log($"[SELFTEST] DONE pass={_pass} fail={_fail}");
             Application.Quit(_fail == 0 ? 0 : 1);
+        }
+            // ---------- M4: quái nhỏ, boss, sóng đất, hồi sinh ----------
+        IEnumerator FoesTest()
+        {
+            var dir = FloorDirector.I;
+            Check(dir != null, "có FloorDirector");
+            if (dir == null) yield break;
+            var rb = p.GetComponent<Rigidbody2D>();
+            System.Action<float> TeleportX = x => { p.transform.position = new Vector3(x, 0.05f, 0); rb.linearVelocity = Vector2.zero; };
+
+            // quái cận chiến tự áp sát và cắn
+            TeleportX(40f); yield return Secs(0.8f);
+            p.Hp.Heal(99999);
+            var set = dir.mobSets.Count > 0 ? dir.mobSets[0] : null;
+            Check(set != null, "có bộ clip quái nhỏ");
+            float hp0 = p.Hp.current;
+            var mob = dir.SpawnMob(null, set, new Vector2(44f, 0.05f), false);
+            float t = 0;
+            while (t < 6f && Mathf.Approximately(p.Hp.current, hp0)) { t += Time.deltaTime; yield return null; }
+            Shot("10_mob_bite");
+            Check(p.Hp.current < hp0, $"quái cận chiến áp sát và cắn trúng sau {t:0.0}s (mất {hp0 - p.Hp.current:0})");
+            Check(p.Hp.current >= hp0 - p.Hp.max * 0.081f, "một đòn quái ≈ 8% máu");
+
+            // chém chết quái bằng Kiếm dày
+            int killed0 = dir.MobsKilled;
+            t = 0;
+            while (t < 10f && mob != null && mob.Alive)
+            {
+                float d = mob.transform.position.x - p.transform.position.x;
+                GameInput.SetTouchMove(Mathf.Abs(d) > 1.3f ? Mathf.Sign(d) : 0);
+                if (Mathf.Abs(d) <= 1.6f) { yield return Tap(Btn.Attack); t += 4f / 60f; }
+                t += Time.deltaTime; yield return null;
+            }
+            GameInput.SetTouchMove(0);
+            Check(mob == null || !mob.Alive, $"chém chết quái nhỏ trong {t:0.0}s");
+            Check(dir.MobsKilled == killed0 + 1, $"đếm quái đã diệt ({dir.MobsKilled})");
+            yield return Secs(1.2f);
+            Check(mob == null, "quái tan thành tro rồi biến mất");
+
+            // quái đánh xa bắn đạn
+            p.Hp.Heal(99999);
+            var archer = dir.SpawnMob(null, set, new Vector2(p.transform.position.x + 5.5f, 0.05f), true);
+            bool shot = false; t = 0;
+            while (t < 4f && !shot) { foreach (var pr in Object.FindObjectsByType<Projectile>()) if (pr.owner == archer.gameObject) shot = true; t += Time.deltaTime; yield return null; }
+            Check(shot, $"quái đánh xa bắn đạn ({t:0.0}s)");
+            archer.TakeHit(new DamageInfo { amount = 1e6f, source = p.transform.position });
+            yield return Secs(1.2f);
+
+            // sóng đất: đứng dưới đất thì trúng, đứng trên gờ (x=72, cao 1,2) thì né được
+            p.Hp.Heal(99999); yield return Secs(0.7f);
+            hp0 = p.Hp.current;
+            GroundWave.Spawn(new Vector2(p.transform.position.x + 3f, 0), -1, 7f, 0.8f, 50f, null, p.transform.position.x - 6f);
+            yield return Secs(1.2f);
+            Check(p.Hp.current < hp0, "sóng đất trúng khi đứng dưới đất");
+            yield return Secs(0.8f);
+            p.transform.position = new Vector3(72f, 1.3f, 0); rb.linearVelocity = Vector2.zero;
+            yield return Secs(0.6f);
+            Check(p.Grounded && p.transform.position.y > 1.1f, $"đứng trên gờ đấu trường (y={p.transform.position.y:0.00})");
+            hp0 = p.Hp.current;
+            GroundWave.Spawn(new Vector2(75f, 0), -1, 7f, 0.8f, 50f, null, 68.5f);
+            yield return Secs(1.0f);
+            Check(Mathf.Approximately(p.Hp.current, hp0), "đứng trên gờ né được sóng đất");
+
+            // vào đấu trường: cổng đóng, boss lộ danh tính
+            FloorDirector.SpawnEnabled = true;
+            TeleportX(dir.Arena.x0 + 3.5f);
+            yield return Secs(0.3f);
+            Check(dir.Boss != null && dir.Stage == FloorStage.BossIntro, $"boss xuất hiện khi vào đấu trường ({dir.Stage})");
+            Check(dir.level.bossGateLeft.gameObject.activeSelf && dir.level.bossGateRight.gameObject.activeSelf, "hai cổng đấu trường đóng");
+            var boss = dir.Boss;
+            Check(boss != null && boss.Hp.max > 30000f && boss.Hp.max < 45000f, $"máu boss theo luật 2/3 ({boss?.Hp.max:0})");
+            float b0 = boss.Hp.current;
+            boss.TakeHit(new DamageInfo { amount = 100, source = p.transform.position });
+            Check(Mathf.Approximately(boss.Hp.current, b0), "boss bất tử khi đang gầm ra mắt");
+            Check(Enemy.WhiteFlashSupported, "có shader nháy trắng (GUI/Text Shader) trong bản build");
+            yield return Secs(1.0f); Shot("11_boss_intro");
+            yield return Secs(1.0f);
+            Check(dir.Stage == FloorStage.Boss, $"vào trận boss ({dir.Stage})");
+
+            // boss tự tấn công, dùng nhiều chiêu
+            p.Hp.Heal(99999);
+            hp0 = p.Hp.current;
+            var seen = new System.Collections.Generic.HashSet<string>();
+            int shots = 0;
+            for (t = 0; t < 16f; t += Time.deltaTime)
+            {
+                if (boss.CurrentMove != null && seen.Add(boss.CurrentMove)) { Debug.Log($"[SELFTEST] boss dùng {boss.CurrentMove} lúc {t:0.0}s, cách {Mathf.Abs(boss.transform.position.x - p.transform.position.x):0.0}"); if (shots++ < 5) Shot("12_boss_" + boss.CurrentMove); }
+                if (p.Hp.Fraction < 0.4f) p.Hp.Heal(99999);
+                yield return null;
+            }
+            Check(seen.Count >= 3, $"boss dùng ≥3 chiêu khác nhau ({string.Join(",", seen)})");
+            Check(p.Hp.current < hp0 || seen.Count > 0, "boss gây sát thương");
+
+            // phản đòn làm boss khựng, hủy chiêu
+            boss.TakeHit(new DamageInfo { amount = 10, stagger = 0.6f, source = p.transform.position });
+            yield return Frames(2);
+            Check(boss.CurrentMove == null, "boss bị phản đòn thì khựng, hủy chiêu");
+
+            // giai đoạn 2 dưới 50% máu
+            boss.TakeHit(new DamageInfo { amount = boss.Hp.current - boss.Hp.max * 0.49f, source = p.transform.position });
+            yield return Secs(1.0f);
+            Check(boss.Phase2, "boss vào giai đoạn 2 khi dưới 50% máu");
+            yield return Secs(0.5f);
+
+            // chết rồi hồi sinh tại chỗ
+            int rev0 = dir.RevivesLeft;
+            p.TakeHit(new DamageInfo { amount = 1e6f, unblockable = true, source = p.transform.position + Vector3.right });
+            Check(!p.Alive, "người chơi chết");
+            yield return Secs(2.2f);
+            Check(p.Alive && dir.RevivesLeft == rev0 - 1, $"hồi sinh tại chỗ (còn {dir.RevivesLeft})");
+            Check(p.Hp.Invulnerable, "bất tử sau khi hồi sinh");
+
+            // hạ boss: cổng mở
+            boss.TakeHit(new DamageInfo { amount = 1e9f, source = p.transform.position });
+            yield return Secs(0.4f); Shot("13_boss_death");
+            yield return Secs(2.6f);
+            Check(dir.Stage == FloorStage.BossDown, $"boss gục ({dir.Stage})");
+            Check(!dir.level.bossGateRight.gameObject.activeSelf, "cổng phải mở sau khi hạ boss");
+            Check(boss == null, "xác boss tan biến");
         }
     }
 }

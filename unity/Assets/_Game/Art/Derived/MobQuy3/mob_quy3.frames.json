@@ -1,0 +1,777 @@
+{
+ "entity": "mob_quy3",
+ "source": "tham-khao/smallDemon/Quy3.png",
+ "sha256": "ffe23677d3d83b8af83fa915f3a1c0b61ce39ee088029ec72a9b8f3fdbfd67a4",
+ "ppu": 85,
+ "frames": {
+  "idle_1": {
+   "file": "idle_1.png",
+   "rect": [
+    143,
+    5,
+    158,
+    182
+   ],
+   "size": [
+    158,
+    182
+   ],
+   "pivotPx": [
+    82,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.442,
+   "note": "",
+   "pivot": [
+    0.519,
+    0.0
+   ]
+  },
+  "idle_2": {
+   "file": "idle_2.png",
+   "rect": [
+    312,
+    5,
+    207,
+    182
+   ],
+   "size": [
+    207,
+    182
+   ],
+   "pivotPx": [
+    103,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.35,
+   "note": "",
+   "pivot": [
+    0.4976,
+    0.0
+   ]
+  },
+  "idle_3": {
+   "file": "idle_3.png",
+   "rect": [
+    530,
+    5,
+    167,
+    182
+   ],
+   "size": [
+    167,
+    182
+   ],
+   "pivotPx": [
+    82,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.418,
+   "note": "",
+   "pivot": [
+    0.491,
+    0.0
+   ]
+  },
+  "idle_4": {
+   "file": "idle_4.png",
+   "rect": [
+    708,
+    5,
+    155,
+    182
+   ],
+   "size": [
+    155,
+    182
+   ],
+   "pivotPx": [
+    74,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.453,
+   "note": "",
+   "pivot": [
+    0.4774,
+    0.0
+   ]
+  },
+  "idle_5": {
+   "file": "idle_5.png",
+   "rect": [
+    874,
+    5,
+    155,
+    182
+   ],
+   "size": [
+    155,
+    182
+   ],
+   "pivotPx": [
+    76,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.454,
+   "note": "",
+   "pivot": [
+    0.4903,
+    0.0
+   ]
+  },
+  "idle_6": {
+   "file": "idle_6.png",
+   "rect": [
+    1040,
+    5,
+    161,
+    182
+   ],
+   "size": [
+    161,
+    182
+   ],
+   "pivotPx": [
+    80,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.436,
+   "note": "",
+   "pivot": [
+    0.4969,
+    0.0
+   ]
+  },
+  "idle_7": {
+   "file": "idle_7.png",
+   "rect": [
+    1212,
+    5,
+    155,
+    182
+   ],
+   "size": [
+    155,
+    182
+   ],
+   "pivotPx": [
+    76,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.452,
+   "note": "",
+   "pivot": [
+    0.4903,
+    0.0
+   ]
+  },
+  "walk_1": {
+   "file": "walk_1.png",
+   "rect": [
+    143,
+    197,
+    158,
+    182
+   ],
+   "size": [
+    158,
+    182
+   ],
+   "pivotPx": [
+    74,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.401,
+   "note": "",
+   "pivot": [
+    0.4684,
+    0.0
+   ]
+  },
+  "walk_2": {
+   "file": "walk_2.png",
+   "rect": [
+    312,
+    197,
+    207,
+    182
+   ],
+   "size": [
+    207,
+    182
+   ],
+   "pivotPx": [
+    101,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.317,
+   "note": "",
+   "pivot": [
+    0.4879,
+    0.0
+   ]
+  },
+  "walk_3": {
+   "file": "walk_3.png",
+   "rect": [
+    530,
+    197,
+    167,
+    182
+   ],
+   "size": [
+    167,
+    182
+   ],
+   "pivotPx": [
+    81,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.377,
+   "note": "",
+   "pivot": [
+    0.485,
+    0.0
+   ]
+  },
+  "walk_4": {
+   "file": "walk_4.png",
+   "rect": [
+    708,
+    197,
+    155,
+    182
+   ],
+   "size": [
+    155,
+    182
+   ],
+   "pivotPx": [
+    72,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.406,
+   "note": "",
+   "pivot": [
+    0.4645,
+    0.0
+   ]
+  },
+  "walk_5": {
+   "file": "walk_5.png",
+   "rect": [
+    874,
+    197,
+    155,
+    182
+   ],
+   "size": [
+    155,
+    182
+   ],
+   "pivotPx": [
+    72,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.409,
+   "note": "",
+   "pivot": [
+    0.4645,
+    0.0
+   ]
+  },
+  "walk_6": {
+   "file": "walk_6.png",
+   "rect": [
+    1040,
+    197,
+    161,
+    182
+   ],
+   "size": [
+    161,
+    182
+   ],
+   "pivotPx": [
+    76,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.388,
+   "note": "",
+   "pivot": [
+    0.472,
+    0.0
+   ]
+  },
+  "walk_7": {
+   "file": "walk_7.png",
+   "rect": [
+    1212,
+    197,
+    155,
+    182
+   ],
+   "size": [
+    155,
+    182
+   ],
+   "pivotPx": [
+    69,
+    182
+   ],
+   "flipX": false,
+   "keptRatio": 0.412,
+   "note": "",
+   "pivot": [
+    0.4452,
+    0.0
+   ]
+  },
+  "jump_1": {
+   "file": "jump_1.png",
+   "rect": [
+    143,
+    389,
+    158,
+    196
+   ],
+   "size": [
+    158,
+    196
+   ],
+   "pivotPx": [
+    72,
+    196
+   ],
+   "flipX": false,
+   "keptRatio": 0.342,
+   "note": "",
+   "pivot": [
+    0.4557,
+    0.0
+   ]
+  },
+  "jump_2": {
+   "file": "jump_2.png",
+   "rect": [
+    312,
+    389,
+    207,
+    196
+   ],
+   "size": [
+    207,
+    196
+   ],
+   "pivotPx": [
+    94,
+    196
+   ],
+   "flipX": false,
+   "keptRatio": 0.251,
+   "note": "",
+   "pivot": [
+    0.4541,
+    0.0
+   ]
+  },
+  "jump_3": {
+   "file": "jump_3.png",
+   "rect": [
+    530,
+    389,
+    167,
+    196
+   ],
+   "size": [
+    167,
+    196
+   ],
+   "pivotPx": [
+    91,
+    191
+   ],
+   "flipX": false,
+   "keptRatio": 0.316,
+   "note": "",
+   "pivot": [
+    0.5449,
+    0.0255
+   ]
+  },
+  "jump_4": {
+   "file": "jump_4.png",
+   "rect": [
+    708,
+    389,
+    155,
+    196
+   ],
+   "size": [
+    155,
+    196
+   ],
+   "pivotPx": [
+    78,
+    187
+   ],
+   "flipX": false,
+   "keptRatio": 0.345,
+   "note": "",
+   "pivot": [
+    0.5032,
+    0.0459
+   ]
+  },
+  "jump_5": {
+   "file": "jump_5.png",
+   "rect": [
+    874,
+    389,
+    155,
+    196
+   ],
+   "size": [
+    155,
+    196
+   ],
+   "pivotPx": [
+    79,
+    196
+   ],
+   "flipX": false,
+   "keptRatio": 0.331,
+   "note": "",
+   "pivot": [
+    0.5097,
+    0.0
+   ]
+  },
+  "jump_6": {
+   "file": "jump_6.png",
+   "rect": [
+    1040,
+    389,
+    161,
+    196
+   ],
+   "size": [
+    161,
+    196
+   ],
+   "pivotPx": [
+    76,
+    196
+   ],
+   "flipX": false,
+   "keptRatio": 0.315,
+   "note": "",
+   "pivot": [
+    0.472,
+    0.0
+   ]
+  },
+  "jump_7": {
+   "file": "jump_7.png",
+   "rect": [
+    1212,
+    389,
+    155,
+    196
+   ],
+   "size": [
+    155,
+    196
+   ],
+   "pivotPx": [
+    73,
+    196
+   ],
+   "flipX": false,
+   "keptRatio": 0.331,
+   "note": "",
+   "pivot": [
+    0.471,
+    0.0
+   ]
+  },
+  "dash_1": {
+   "file": "dash_1.png",
+   "rect": [
+    143,
+    596,
+    158,
+    167
+   ],
+   "size": [
+    158,
+    167
+   ],
+   "pivotPx": [
+    62,
+    167
+   ],
+   "flipX": false,
+   "keptRatio": 0.39,
+   "note": "",
+   "pivot": [
+    0.3924,
+    0.0
+   ]
+  },
+  "dash_2": {
+   "file": "dash_2.png",
+   "rect": [
+    312,
+    596,
+    207,
+    167
+   ],
+   "size": [
+    207,
+    167
+   ],
+   "pivotPx": [
+    73,
+    167
+   ],
+   "flipX": false,
+   "keptRatio": 0.299,
+   "note": "",
+   "pivot": [
+    0.3527,
+    0.0
+   ]
+  },
+  "dash_3": {
+   "file": "dash_3.png",
+   "rect": [
+    530,
+    596,
+    167,
+    167
+   ],
+   "size": [
+    167,
+    167
+   ],
+   "pivotPx": [
+    59,
+    167
+   ],
+   "flipX": false,
+   "keptRatio": 0.447,
+   "note": "",
+   "pivot": [
+    0.3533,
+    0.0
+   ]
+  },
+  "dash_4": {
+   "file": "dash_4.png",
+   "rect": [
+    708,
+    596,
+    246,
+    167
+   ],
+   "size": [
+    246,
+    167
+   ],
+   "pivotPx": [
+    149,
+    158
+   ],
+   "flipX": false,
+   "keptRatio": 0.268,
+   "note": "",
+   "pivot": [
+    0.6057,
+    0.0539
+   ]
+  },
+  "dash_5": {
+   "file": "dash_5.png",
+   "rect": [
+    960,
+    596,
+    241,
+    167
+   ],
+   "size": [
+    241,
+    167
+   ],
+   "pivotPx": [
+    134,
+    167
+   ],
+   "flipX": false,
+   "keptRatio": 0.263,
+   "note": "",
+   "pivot": [
+    0.556,
+    0.0
+   ]
+  }
+ },
+ "clips": [
+  {
+   "name": "idle",
+   "loop": true,
+   "frames": [
+    "idle_1",
+    "idle_2",
+    "idle_3",
+    "idle_4",
+    "idle_5",
+    "idle_6",
+    "idle_7"
+   ],
+   "durations": [
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12
+   ]
+  },
+  {
+   "name": "walk",
+   "loop": true,
+   "frames": [
+    "walk_1",
+    "walk_2",
+    "walk_3",
+    "walk_4",
+    "walk_5",
+    "walk_6",
+    "walk_7"
+   ],
+   "durations": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "jump_up",
+   "loop": false,
+   "frames": [
+    "jump_1",
+    "jump_2",
+    "jump_3"
+   ],
+   "durations": [
+    0.07,
+    0.07,
+    0.1
+   ]
+  },
+  {
+   "name": "jump_apex",
+   "loop": true,
+   "frames": [
+    "jump_3"
+   ],
+   "durations": [
+    0.12
+   ]
+  },
+  {
+   "name": "jump_fall",
+   "loop": false,
+   "frames": [
+    "jump_4",
+    "jump_5"
+   ],
+   "durations": [
+    0.1,
+    0.12
+   ]
+  },
+  {
+   "name": "land",
+   "loop": false,
+   "frames": [
+    "jump_6",
+    "jump_7"
+   ],
+   "durations": [
+    0.08,
+    0.1
+   ]
+  },
+  {
+   "name": "dash",
+   "loop": true,
+   "frames": [
+    "dash_3",
+    "dash_4"
+   ],
+   "durations": [
+    0.07,
+    0.07
+   ]
+  },
+  {
+   "name": "dive",
+   "loop": false,
+   "frames": [
+    "dash_1",
+    "dash_2",
+    "dash_3",
+    "dash_4",
+    "dash_5",
+    "idle_1"
+   ],
+   "durations": [
+    0.25,
+    0.08,
+    0.07,
+    0.1,
+    0.1,
+    0.25
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "windup"
+    },
+    {
+     "frame": 2,
+     "name": "hitbox_on"
+    },
+    {
+     "frame": 4,
+     "name": "hitbox_off"
+    },
+    {
+     "frame": 5,
+     "name": "recover"
+    }
+   ]
+  }
+ ],
+ "generatedBy": "tools/slice.py"
+}
