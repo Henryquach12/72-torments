@@ -6,10 +6,10 @@ using UnityEngine;
 namespace Torments.Game
 {
     [RequireComponent(typeof(SpriteRenderer))]
-    public class SpriteAnimator : MonoBehaviour
+    public class SpriteAnimator : MonoBehaviour, IHeroAnim
     {
         public List<SpriteClipSet> sets = new List<SpriteClipSet>();
-        public float speed = 1f;
+        public float speed { get; set; } = 1f;
 
         public event Action<string> OnEvent;      // tên sự kiện (hitbox_on, cancel_window...)
         public event Action<string> OnFinished;   // clip không lặp đã chạy hết
@@ -36,6 +36,8 @@ namespace Torments.Game
         void Awake() { _sr = GetComponent<SpriteRenderer>(); }
 
         public bool Has(string clipName) => SpriteClipSet.Find(sets, clipName) != null;
+
+        public float ClipLength(string clipName) { var c = SpriteClipSet.Find(sets, clipName); return c != null ? c.Length : 0f; }
 
         /// Chạy clip. restart=false: nếu đang chạy đúng clip đó thì giữ nguyên.
         public bool Play(string clipName, bool restart = false)

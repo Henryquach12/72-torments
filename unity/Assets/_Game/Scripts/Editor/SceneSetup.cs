@@ -26,6 +26,7 @@ namespace Torments.EditorTools
                 var set = FindSet(e);
                 if (set != null) boot.heroSets.Add(set);
             }
+            boot.heroAnimator = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(HeroAnimatorBuilder.ControllerPath);
             boot.hgSwordSet = FindSet("hg_sword");
             boot.bossSet = FindSet("marbas");
             foreach (var guid in AssetDatabase.FindAssets("t:SpriteClipSet"))

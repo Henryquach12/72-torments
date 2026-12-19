@@ -14,7 +14,7 @@ namespace Torments.Game
     public class PlayerController : MonoBehaviour, IDamageable
     {
         [Header("Hình")]
-        public SpriteAnimator anim;
+        public IHeroAnim anim;                // AnimatorBridge (Animator của Unity) hoặc SpriteAnimator, gán ở bootstrap
         public Transform visual;              // con chứa SpriteRenderer, lật bằng scale.x
 
         [Header("Di chuyển")]
@@ -262,7 +262,8 @@ namespace Torments.Game
                 if (anim != null && anim.Has("quick_shot"))
                 {
                     // clip bắn khớp nhịp bắn hiện tại (nhanh dần khi giữ)
-                    anim.speed = SpriteClipSet.Find(anim.sets, "quick_shot").Length / Mathf.Max(0.05f, _bowNext);
+                    float len = anim.ClipLength("quick_shot");
+                    anim.speed = len > 0 ? len / Mathf.Max(0.05f, _bowNext) : 1f;
                     anim.Play("quick_shot", true);
                 }
             }

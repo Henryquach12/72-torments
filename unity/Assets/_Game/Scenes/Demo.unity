@@ -238,6 +238,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1cc1cff1e3482f4c0be36fadc7e31f58, type: 2}
   - {fileID: 11400000, guid: 849385dd2239a3090b1fd75461610643, type: 2}
   - {fileID: 11400000, guid: 496864fac524c7a8e9c19583f53b470a, type: 2}
+  heroAnimator: {fileID: 9100000, guid: a96dd5ec523ea0b43bcd4699467aa769, type: 2}
   hgSwordSet: {fileID: 11400000, guid: d1cf1986308b508eaa1c044e94298e3a, type: 2}
   bossSet: {fileID: 11400000, guid: c587df2cc38af6de392d29112602ae32, type: 2}
   mobSets:

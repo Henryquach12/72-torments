@@ -9,6 +9,8 @@ namespace Torments.Game
     {
         [Header("Clip của nhân vật (thứ tự ưu tiên: bộ đầu tiên có clip thì dùng)")]
         public List<SpriteClipSet> heroSets = new List<SpriteClipSet>();
+        [Tooltip("Animator Controller của nhân vật (menu Torments/Tạo Animator nhân vật). Để trống thì dùng heroSets.")]
+        public RuntimeAnimatorController heroAnimator;
         public SpriteClipSet hgSwordSet;
         public SpriteClipSet bossSet;
         public List<SpriteClipSet> mobSets = new List<SpriteClipSet>();
@@ -68,8 +70,19 @@ namespace Torments.Game
             vis.transform.SetParent(go.transform, false);
             var sr = vis.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 10;
-            var anim = vis.AddComponent<SpriteAnimator>();
-            anim.sets.AddRange(heroSets);
+            IHeroAnim anim;
+            if (heroAnimator != null)
+            {
+                var animator = vis.AddComponent<Animator>();
+                animator.runtimeAnimatorController = heroAnimator;
+                anim = vis.AddComponent<AnimatorBridge>();
+            }
+            else
+            {
+                var sa = vis.AddComponent<SpriteAnimator>();
+                sa.sets.AddRange(heroSets);
+                anim = sa;
+            }
 
             var pc = go.AddComponent<PlayerController>();
             pc.anim = anim; pc.visual = vis.transform;
