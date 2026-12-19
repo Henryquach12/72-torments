@@ -1,0 +1,6 @@
+{
+  "name": "Torments.Editor",
+  "references": ["Torments.Core", "Torments.Game"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

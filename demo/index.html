@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>72 Nỗi Thống Khổ: bản demo</title>
+<meta name="claude:search" content="Bản demo chơi thử của game hành động 2D pixel art 72 Nỗi Thống Khổ (The 72 Torments). Người chơi điều khiển vị vua tóc xoăn với hào quang trắng, leo một tầng địa ngục thịt theo chiều dọc với nhảy đôi, bám tường, bẫy gai và cưa, đánh quỷ bằng kiếm dày, cung, gươm Hộ giá và Sách cấm, rồi đối đầu boss Furcas nhảy đập và Paimon bay lượn qua nhiều tầng bục. Có joystick cảm ứng cho điện thoại và hội thoại cám dỗ sau trận boss.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blood:#8e1b1b;--deep:#1a0607;--bone:#efe6d6;--gold:#d9a646;--ink:#f3e9dc}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0d0304;color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:0;display:grid;place-items:center}
+#cv{image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#2a0708}
+.hidden{display:none!important}
+#ctl{position:fixed;inset:0;pointer-events:none}
+#stick{position:absolute;left:0;bottom:0;width:42%;height:70%;pointer-events:auto}
+#knob{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:2px solid rgba(239,230,214,.35);background:rgba(26,6,7,.35);display:none}
+#knob i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(239,230,214,.55)}
+#ctl{--u:min(1vmin,4.2px)}
+#btns{position:absolute;right:calc(8px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));width:calc(var(--u)*62);height:calc(var(--u)*80);pointer-events:none}
+#top{position:absolute;right:calc(var(--u)*14 + 8px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));display:flex;gap:calc(var(--u)*2.5);pointer-events:none}
+.b{position:absolute;pointer-events:auto;border-radius:50%;border:2px solid rgba(201,146,88,.9);box-shadow:inset 0 0 0 2px rgba(10,3,4,.85),0 0 0 1px rgba(10,3,4,.9),0 2px 6px rgba(0,0,0,.5);background:radial-gradient(circle at 50% 38%,rgba(48,16,14,.78),rgba(10,3,4,.82));color:#e3a873;display:grid;place-items:center;padding:0;touch-action:none}
+#top .b{position:relative}
+.b svg{width:54%;height:54%;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.b .cd{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--u)*3.4) "Be Vietnam Pro",sans-serif;color:#fff;background:rgba(0,0,0,.55);border-radius:50%;pointer-events:none}
+.b .n{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;border-radius:8px;background:#7a1a1d;border:1px solid #c99258;font:700 10px/14px "Be Vietnam Pro",sans-serif;color:#fff;text-align:center;pointer-events:none}
+.b.on{background:radial-gradient(circle,rgba(190,70,40,.85),rgba(70,12,10,.85));color:#fff}
+.b.off{opacity:.4;filter:grayscale(1)}
+/* cột nút nhỏ sát mép phải: bình máu, khiên, kỹ năng, lướt né */
+#bFlask,#bShield,#bSkill,#bDodge{right:0;width:calc(var(--u)*12);height:calc(var(--u)*12)}
+#bFlask{bottom:calc(var(--u)*57)}
+#bShield{bottom:calc(var(--u)*43)}
+#bSkill{bottom:calc(var(--u)*29)}
+#bDodge{bottom:calc(var(--u)*15)}
+/* hai nút chính: đánh ở trên, nhảy to hơn ở dưới bên trái */
+#bAtk{right:calc(var(--u)*15.5);bottom:calc(var(--u)*25);width:calc(var(--u)*16);height:calc(var(--u)*16)}
+#bJump{right:calc(var(--u)*29);bottom:calc(var(--u)*3);width:calc(var(--u)*19);height:calc(var(--u)*19)}
+#bSwap{right:calc(var(--u)*34);bottom:calc(var(--u)*27);width:calc(var(--u)*11);height:calc(var(--u)*11)}
+#bBag{width:calc(var(--u)*10);height:calc(var(--u)*10)}
+#bPause{position:fixed;right:calc(8px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;pointer-events:auto;font:700 14px "Be Vietnam Pro",sans-serif}
+#panel{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,2,3,.72);padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));overflow:auto;touch-action:pan-y;user-select:text}
+.card{width:min(720px,100%);max-height:100%;overflow:auto;background:linear-gradient(#2b0a0b,#160405);border:1px solid #6b2020;border-radius:12px;padding:18px 20px;box-shadow:0 10px 40px #000a}
+.card h1{font:700 clamp(30px,6vw,46px)/1.05 "Cormorant Garamond",serif;margin:0 0 4px;color:var(--bone)}
+.card h2{font:700 26px/1.1 "Cormorant Garamond",serif;margin:0 0 8px;color:var(--bone)}
+.card p{margin:6px 0;color:#e6d7c8}
+.sub{color:#cfa07a;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.m{font:600 16px/1.2 "Be Vietnam Pro",sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid #9a3030;background:#5c1215;color:var(--bone);cursor:pointer}
+button.m:hover,button.m:focus-visible{background:#7a1a1d;outline:2px solid var(--gold);outline-offset:1px}
+button.m.alt{background:transparent;border-color:#6b4a3a}
+button.m.gold{background:#7a5414;border-color:var(--gold)}
+.small{font-size:13px;color:#b9a595}
+.eq{display:grid;gap:10px;margin-top:8px}
+.eq .lab{font-weight:700;margin-bottom:4px}
+.tiers{display:flex;flex-wrap:wrap;gap:6px}
+.tiers button{font:600 13px "Be Vietnam Pro",sans-serif;min-height:40px;padding:6px 10px;border-radius:6px;border:1px solid #553;background:#1d0a0a;color:#d9cbbd;cursor:pointer}
+.tiers button.sel{border-width:2px;color:#fff}
+.desc{font-size:14px;color:#d8c3ad;margin-top:4px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.keys b{color:var(--gold)}
+#dlg{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100% - 20px));background:rgba(20,4,5,.94);border:1px solid #7a2222;border-radius:10px;padding:12px 16px;user-select:text}
+#dlg .who{font:700 22px "Cormorant Garamond",serif;color:#e0a33a}
+#dlg .txt{min-height:3em;margin:4px 0 8px}
+#dlg .ch{display:grid;gap:6px}
+#dlg .ch button{text-align:left}
+#banner{position:fixed;left:0;right:0;top:22%;text-align:center;pointer-events:none;transition:opacity .4s}
+#banner .t{font:700 clamp(30px,7vw,58px)/1 "Cormorant Garamond",serif;color:var(--bone);text-shadow:0 2px 12px #000}
+#banner .s{font:600 clamp(14px,2.4vw,18px) "Be Vietnam Pro",sans-serif;color:#e9b98d;text-shadow:0 1px 6px #000;margin-top:6px}
+#toast{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(20,4,5,.9);border:1px solid #7a2222;border-radius:8px;padding:6px 12px;font-size:14px;pointer-events:none;transition:opacity .3s;max-width:90%;text-align:center}
+#rotate{position:fixed;inset:0;background:#120304;display:grid;place-items:center;text-align:center;padding:24px;font:600 18px "Be Vietnam Pro",sans-serif;z-index:9}
+@media (prefers-reduced-motion:reduce){#banner,#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><canvas id="cv" width="384" height="216"></canvas></div>
+<div id="ctl" class="hidden">
+  <div id="stick"><div id="knob"><i></i></div></div>
+  <div id="btns">
+    <div class="b" id="bJump" data-k="jump" aria-label="Nhảy"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/><path d="M8 20h8"/></svg></div>
+    <div class="b" id="bAtk" data-k="atk" aria-label="Đánh"><span id="atkIc"></span><span class="cd hidden"></span></div>
+    <div class="b" id="bDodge" data-k="dodge" aria-label="Lướt né"><svg viewBox="0 0 24 24"><path d="M4 12h11M4 7h7M4 17h7M15 6l6 6-6 6"/></svg></div>
+    <div class="b" id="bShield" data-k="shield" aria-label="Khiên đỡ đòn"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 7v10"/></svg></div>
+    <div class="b" id="bSkill" data-k="skill" aria-label="Kỹ năng đặc biệt"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z"/></svg><span class="cd hidden"></span></div>
+    <div class="b" id="bSwap" data-k="swap" aria-label="Đổi vũ khí"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></div>
+    <div class="b" id="bFlask" data-k="flask" aria-label="Uống bình máu"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 8a3 3 0 0 0 2.6 5h8.8a3 3 0 0 0 2.6-5l-5-8V3"/><path d="M7.5 15h9"/></svg><span class="n">3</span></div>
+  </div>
+  <div id="top">
+    <div class="b" id="bBag" data-k="bag" aria-label="Túi đồ"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+  </div>
+  <div class="b" id="bPause" data-k="pause" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></div>
+</div>
+<div id="banner" style="opacity:0"><div class="t"></div><div class="s"></div></div>
+<div id="toast" style="opacity:0"></div>
+<div id="dlg" class="hidden"><div class="who"></div><div class="txt"></div><div class="ch"></div></div>
+<div id="panel"></div>
+<div id="rotate" class="hidden">Xoay ngang điện thoại để chơi</div>
+<script src="js/core.js"></script>
+<script src="js/world.js"></script>
+<script src="js/player.js"></script>
+<script src="js/foes.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

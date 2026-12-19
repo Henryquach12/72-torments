@@ -1,0 +1,369 @@
+{
+ "entity": "marbas",
+ "source": "tham-khao/72Demon/Marbas/Marbas.png",
+ "out_dir": "unity/Assets/_Game/Art/Derived/Marbas",
+ "preview_dir": "/tmp/claude-1000/s/164272282231/scratchpad",
+ "ppu": 88,
+ "min_speck": 40,
+ "foot_band": 10,
+ "row_pivot": false,
+ "pivot_y_offset": -4,
+ "drop_detached_shadow_px": 0,
+ "background": {
+  "mode": "model",
+  "neighbor_tol": 7,
+  "model_tol": 9,
+  "smooth": 40,
+  "hole_min": 120,
+  "hole_tol": 6,
+  "global_tol": 10
+ },
+ "frames": [
+  {
+   "name": "idle",
+   "rect": [
+    21,
+    0,
+    264,
+    276
+   ],
+   "mask_out": [
+    [
+     110,
+     0,
+     180,
+     36
+    ]
+   ]
+  },
+  {
+   "name": "walk",
+   "rect": [
+    285,
+    42,
+    234,
+    234
+   ]
+  },
+  {
+   "name": "roar",
+   "rect": [
+    546,
+    0,
+    249,
+    276
+   ],
+   "mask_out": [
+    [
+     630,
+     0,
+     700,
+     36
+    ],
+    [
+     788,
+     150,
+     795,
+     276
+    ]
+   ]
+  },
+  {
+   "name": "pillar_slam",
+   "rect": [
+    786,
+    0,
+    288,
+    279
+   ],
+   "mask_out": [
+    [
+     905,
+     0,
+     1055,
+     36
+    ],
+    [
+     786,
+     40,
+     789,
+     120
+    ]
+   ]
+  },
+  {
+   "name": "pillar_sweep",
+   "rect": [
+    1074,
+    51,
+    288,
+    225
+   ]
+  },
+  {
+   "name": "claw_slash",
+   "rect": [
+    15,
+    285,
+    309,
+    240
+   ],
+   "mask_out": [
+    [
+     15,
+     285,
+     152,
+     308
+    ],
+    [
+     15,
+     308,
+     84,
+     329
+    ]
+   ]
+  },
+  {
+   "name": "shield_charge",
+   "rect": [
+    336,
+    285,
+    240,
+    240
+   ],
+   "mask_out": [
+    [
+     336,
+     285,
+     513,
+     308
+    ],
+    [
+     336,
+     308,
+     434,
+     331
+    ]
+   ]
+  },
+  {
+   "name": "earthquake",
+   "rect": [
+    612,
+    285,
+    321,
+    243
+   ],
+   "mask_out": [
+    [
+     612,
+     285,
+     757,
+     308
+    ],
+    [
+     612,
+     308,
+     688,
+     331
+    ]
+   ]
+  },
+  {
+   "name": "energy_blast",
+   "rect": [
+    951,
+    330,
+    423,
+    195
+   ]
+  },
+  {
+   "name": "defend",
+   "rect": [
+    21,
+    534,
+    243,
+    234
+   ],
+   "mask_out": [
+    [
+     15,
+     534,
+     112,
+     583
+    ]
+   ]
+  },
+  {
+   "name": "hurt",
+   "rect": [
+    276,
+    534,
+    288,
+    234
+   ],
+   "mask_out": [
+    [
+     276,
+     534,
+     380,
+     578
+    ]
+   ]
+  },
+  {
+   "name": "death_1",
+   "rect": [
+    600,
+    585,
+    273,
+    183
+   ]
+  },
+  {
+   "name": "death_2",
+   "rect": [
+    882,
+    612,
+    261,
+    156
+   ],
+   "note": "khung chết 3 (tan bụi) bỏ: watermark đè lên"
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "loop": true,
+   "frames": [
+    "idle"
+   ],
+   "durations": [
+    1.0
+   ]
+  },
+  {
+   "name": "walk",
+   "loop": true,
+   "frames": [
+    "walk"
+   ],
+   "durations": [
+    0.5
+   ]
+  },
+  {
+   "name": "roar",
+   "loop": false,
+   "frames": [
+    "roar"
+   ],
+   "durations": [
+    0.9
+   ]
+  },
+  {
+   "name": "pillar_slam",
+   "loop": false,
+   "frames": [
+    "idle",
+    "pillar_slam"
+   ],
+   "durations": [
+    0.45,
+    0.5
+   ]
+  },
+  {
+   "name": "pillar_sweep",
+   "loop": false,
+   "frames": [
+    "idle",
+    "pillar_sweep"
+   ],
+   "durations": [
+    0.4,
+    0.45
+   ]
+  },
+  {
+   "name": "claw_slash",
+   "loop": false,
+   "frames": [
+    "walk",
+    "claw_slash"
+   ],
+   "durations": [
+    0.3,
+    0.35
+   ]
+  },
+  {
+   "name": "shield_charge",
+   "loop": true,
+   "frames": [
+    "shield_charge"
+   ],
+   "durations": [
+    0.5
+   ]
+  },
+  {
+   "name": "earthquake",
+   "loop": false,
+   "frames": [
+    "roar",
+    "earthquake"
+   ],
+   "durations": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "name": "energy_blast",
+   "loop": false,
+   "frames": [
+    "defend",
+    "energy_blast"
+   ],
+   "durations": [
+    0.6,
+    0.9
+   ]
+  },
+  {
+   "name": "defend",
+   "loop": true,
+   "frames": [
+    "defend"
+   ],
+   "durations": [
+    0.5
+   ]
+  },
+  {
+   "name": "hurt",
+   "loop": false,
+   "frames": [
+    "hurt"
+   ],
+   "durations": [
+    0.25
+   ]
+  },
+  {
+   "name": "death",
+   "loop": false,
+   "frames": [
+    "death_1",
+    "death_2"
+   ],
+   "durations": [
+    0.5,
+    1.2
+   ]
+  }
+ ]
+}

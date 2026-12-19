@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075e5d92d089c7f33ac5a1c41d57e45b, type: 3}
+  m_Name: hero_summon.clips
+  m_EditorClassIdentifier: Torments.Game::Torments.Game.SpriteClipSet
+  entity: hero_summon
+  clips:
+  - name: summon
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 671f2e220a2354265b12fb0656cae89a, type: 3}
+    - {fileID: 21300000, guid: 36192dc9b606947deb5466e431527529, type: 3}
+    - {fileID: 21300000, guid: 3b7e60a90a680d601bc73ea7301b7b15, type: 3}
+    - {fileID: 21300000, guid: 9fff12cfb53864e769c732f18d9e0f3f, type: 3}
+    - {fileID: 21300000, guid: 86e1dd003791bca40bb180e404582ca3, type: 3}
+    - {fileID: 21300000, guid: e22f402dc996610c5b93bcec96d4d00e, type: 3}
+    durations:
+    - 0.12
+    - 0.18
+    - 0.12
+    - 0.12
+    - 0.15
+    - 0.3
+    events:
+    - frame: 2
+      name: cast_release
+    - frame: 5
+      name: spawn_summon
+    - frame: 5
+      name: cancel_window

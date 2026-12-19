@@ -1,0 +1,189 @@
+{
+ "entity": "hero_summon",
+ "source": "tham-khao/MainChar/Sachcam.png",
+ "sha256": "e913f1b172dea111fd77af309f2206720245074830bfa51b32fcc706b789a3cd",
+ "ppu": 61,
+ "frames": {
+  "summon_1": {
+   "file": "summon_1.png",
+   "rect": [
+    198,
+    266,
+    168,
+    266
+   ],
+   "size": [
+    168,
+    266
+   ],
+   "pivotPx": [
+    82,
+    244
+   ],
+   "flipX": false,
+   "keptRatio": 0.302,
+   "note": "",
+   "pivot": [
+    0.4881,
+    0.0827
+   ]
+  },
+  "summon_2": {
+   "file": "summon_2.png",
+   "rect": [
+    371,
+    266,
+    202,
+    266
+   ],
+   "size": [
+    202,
+    266
+   ],
+   "pivotPx": [
+    89,
+    244
+   ],
+   "flipX": false,
+   "keptRatio": 0.332,
+   "note": "",
+   "pivot": [
+    0.4406,
+    0.0827
+   ]
+  },
+  "summon_3": {
+   "file": "summon_3.png",
+   "rect": [
+    578,
+    266,
+    190,
+    266
+   ],
+   "size": [
+    190,
+    266
+   ],
+   "pivotPx": [
+    70.5,
+    244
+   ],
+   "flipX": false,
+   "keptRatio": 0.292,
+   "note": "",
+   "pivot": [
+    0.3711,
+    0.0827
+   ]
+  },
+  "summon_4": {
+   "file": "summon_4.png",
+   "rect": [
+    772,
+    266,
+    179,
+    266
+   ],
+   "size": [
+    179,
+    266
+   ],
+   "pivotPx": [
+    58,
+    244
+   ],
+   "flipX": false,
+   "keptRatio": 0.418,
+   "note": "",
+   "pivot": [
+    0.324,
+    0.0827
+   ]
+  },
+  "summon_5": {
+   "file": "summon_5.png",
+   "rect": [
+    956,
+    266,
+    183,
+    266
+   ],
+   "size": [
+    183,
+    266
+   ],
+   "pivotPx": [
+    63,
+    244
+   ],
+   "flipX": false,
+   "keptRatio": 0.548,
+   "note": "",
+   "pivot": [
+    0.3443,
+    0.0827
+   ]
+  },
+  "summon_6": {
+   "file": "summon_6.png",
+   "rect": [
+    1144,
+    266,
+    182,
+    266
+   ],
+   "size": [
+    182,
+    266
+   ],
+   "pivotPx": [
+    63.5,
+    244
+   ],
+   "flipX": false,
+   "keptRatio": 0.508,
+   "note": "",
+   "pivot": [
+    0.3489,
+    0.0827
+   ]
+  }
+ },
+ "clips": [
+  {
+   "name": "summon",
+   "loop": false,
+   "frames": [
+    "summon_1",
+    "summon_2",
+    "summon_3",
+    "summon_4",
+    "summon_5",
+    "summon_6"
+   ],
+   "durations": [
+    0.12,
+    0.18,
+    0.12,
+    0.12,
+    0.15,
+    0.3
+   ],
+   "events": [
+    {
+     "frame": 2,
+     "name": "cast_release"
+    },
+    {
+     "frame": 5,
+     "name": "spawn_summon"
+    },
+    {
+     "frame": 5,
+     "name": "cancel_window"
+    }
+   ]
+  }
+ ],
+ "generatedBy": "tools/slice.py"
+}

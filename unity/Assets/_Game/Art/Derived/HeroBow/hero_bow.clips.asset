@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075e5d92d089c7f33ac5a1c41d57e45b, type: 3}
+  m_Name: hero_bow.clips
+  m_EditorClassIdentifier: Torments.Game::Torments.Game.SpriteClipSet
+  entity: hero_bow
+  clips:
+  - name: draw
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: b29ca9a5168be8bb68727f02c4704ca0, type: 3}
+    durations:
+    - 0.18
+    events: []
+  - name: quick_shot
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: b29ca9a5168be8bb68727f02c4704ca0, type: 3}
+    - {fileID: 21300000, guid: 6076e80d497e53de58cfcfa246687db8, type: 3}
+    durations:
+    - 0.12
+    - 0.18
+    events:
+    - frame: 0
+      name: dodge_cancel
+    - frame: 1
+      name: spawn_projectile
+    - frame: 1
+      name: cancel_window
+  - name: charge
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 4405b59269f3908acba83b7092570b9a, type: 3}
+    durations:
+    - 0.2
+    events: []
+  - name: piercing_shot
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 4405b59269f3908acba83b7092570b9a, type: 3}
+    - {fileID: 21300000, guid: 51c6a77af94e2aa2fb0fb889b4da0e4a, type: 3}
+    - {fileID: 21300000, guid: b29ca9a5168be8bb68727f02c4704ca0, type: 3}
+    durations:
+    - 0.08
+    - 0.22
+    - 0.15
+    events:
+    - frame: 1
+      name: spawn_projectile
+    - frame: 2
+      name: dodge_cancel
+    - frame: 2
+      name: cancel_window
+  - name: backstep_shot
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: b29ca9a5168be8bb68727f02c4704ca0, type: 3}
+    - {fileID: 21300000, guid: f1d1a811049b91c4e954d3541bad8786, type: 3}
+    durations:
+    - 0.08
+    - 0.32
+    events:
+    - frame: 1
+      name: spawn_projectile
+    - frame: 1
+      name: dodge_cancel
+  - name: arrow_rain
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: b29ca9a5168be8bb68727f02c4704ca0, type: 3}
+    - {fileID: 21300000, guid: 11b938a96085e0f2580fda667f747579, type: 3}
+    - {fileID: 21300000, guid: 11b938a96085e0f2580fda667f747579, type: 3}
+    durations:
+    - 0.15
+    - 0.25
+    - 0.3
+    events:
+    - frame: 1
+      name: cast_release
+    - frame: 1
+      name: spawn_projectile
+    - frame: 2
+      name: cancel_window

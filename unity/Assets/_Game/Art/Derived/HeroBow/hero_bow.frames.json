@@ -1,0 +1,279 @@
+{
+ "entity": "hero_bow",
+ "source": "tham-khao/MainChar/cung.png",
+ "sha256": "3928380f3aad36b7ab7ad396cca5a5181f9115f6b41b4e935499d3963b245d35",
+ "ppu": 58,
+ "frames": {
+  "draw": {
+   "file": "draw.png",
+   "rect": [
+    211,
+    293,
+    176,
+    173
+   ],
+   "size": [
+    176,
+    173
+   ],
+   "pivotPx": [
+    72.5,
+    165
+   ],
+   "flipX": false,
+   "keptRatio": 0.288,
+   "note": "",
+   "pivot": [
+    0.4119,
+    0.0462
+   ]
+  },
+  "quick_shot": {
+   "file": "quick_shot.png",
+   "rect": [
+    391,
+    293,
+    176,
+    173
+   ],
+   "size": [
+    176,
+    173
+   ],
+   "pivotPx": [
+    45.5,
+    164
+   ],
+   "flipX": false,
+   "keptRatio": 0.318,
+   "note": "",
+   "pivot": [
+    0.2585,
+    0.052
+   ]
+  },
+  "charging": {
+   "file": "charging.png",
+   "rect": [
+    570,
+    293,
+    177,
+    173
+   ],
+   "size": [
+    177,
+    173
+   ],
+   "pivotPx": [
+    65.5,
+    164
+   ],
+   "flipX": false,
+   "keptRatio": 0.474,
+   "note": "",
+   "pivot": [
+    0.3701,
+    0.052
+   ]
+  },
+  "piercing_shot": {
+   "file": "piercing_shot.png",
+   "rect": [
+    726,
+    293,
+    216,
+    173
+   ],
+   "size": [
+    216,
+    173
+   ],
+   "pivotPx": [
+    73,
+    165
+   ],
+   "flipX": false,
+   "keptRatio": 0.404,
+   "note": "",
+   "pivot": [
+    0.338,
+    0.0462
+   ]
+  },
+  "backstep_shot": {
+   "file": "backstep_shot.png",
+   "rect": [
+    946,
+    293,
+    192,
+    173
+   ],
+   "size": [
+    192,
+    173
+   ],
+   "pivotPx": [
+    81,
+    163
+   ],
+   "flipX": false,
+   "keptRatio": 0.329,
+   "note": "",
+   "pivot": [
+    0.4219,
+    0.0578
+   ]
+  },
+  "arrow_rain": {
+   "file": "arrow_rain.png",
+   "rect": [
+    1142,
+    124,
+    198,
+    342
+   ],
+   "size": [
+    198,
+    342
+   ],
+   "pivotPx": [
+    66,
+    334
+   ],
+   "flipX": false,
+   "keptRatio": 0.316,
+   "note": "",
+   "pivot": [
+    0.3333,
+    0.0234
+   ]
+  }
+ },
+ "clips": [
+  {
+   "name": "draw",
+   "loop": false,
+   "frames": [
+    "draw"
+   ],
+   "durations": [
+    0.18
+   ]
+  },
+  {
+   "name": "quick_shot",
+   "loop": true,
+   "frames": [
+    "draw",
+    "quick_shot"
+   ],
+   "durations": [
+    0.12,
+    0.18
+   ],
+   "events": [
+    {
+     "frame": 0,
+     "name": "dodge_cancel"
+    },
+    {
+     "frame": 1,
+     "name": "spawn_projectile"
+    },
+    {
+     "frame": 1,
+     "name": "cancel_window"
+    }
+   ]
+  },
+  {
+   "name": "charge",
+   "loop": true,
+   "frames": [
+    "charging"
+   ],
+   "durations": [
+    0.2
+   ]
+  },
+  {
+   "name": "piercing_shot",
+   "loop": false,
+   "frames": [
+    "charging",
+    "piercing_shot",
+    "draw"
+   ],
+   "durations": [
+    0.08,
+    0.22,
+    0.15
+   ],
+   "events": [
+    {
+     "frame": 1,
+     "name": "spawn_projectile"
+    },
+    {
+     "frame": 2,
+     "name": "dodge_cancel"
+    },
+    {
+     "frame": 2,
+     "name": "cancel_window"
+    }
+   ]
+  },
+  {
+   "name": "backstep_shot",
+   "loop": false,
+   "frames": [
+    "draw",
+    "backstep_shot"
+   ],
+   "durations": [
+    0.08,
+    0.32
+   ],
+   "events": [
+    {
+     "frame": 1,
+     "name": "spawn_projectile"
+    },
+    {
+     "frame": 1,
+     "name": "dodge_cancel"
+    }
+   ]
+  },
+  {
+   "name": "arrow_rain",
+   "loop": false,
+   "frames": [
+    "draw",
+    "arrow_rain",
+    "arrow_rain"
+   ],
+   "durations": [
+    0.15,
+    0.25,
+    0.3
+   ],
+   "events": [
+    {
+     "frame": 1,
+     "name": "cast_release"
+    },
+    {
+     "frame": 1,
+     "name": "spawn_projectile"
+    },
+    {
+     "frame": 2,
+     "name": "cancel_window"
+    }
+   ]
+  }
+ ],
+ "generatedBy": "tools/slice.py"
+}
