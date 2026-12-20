@@ -1,0 +1,185 @@
+{
+  "pixelsPerUnit": 256,
+  "animations": [
+    {
+      "group": "NoSword",
+      "action": "idle",
+      "sheetPath": "Sprites/Player/NoSword/player_nosword_idle_sheet.png",
+      "frames": 4,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 4,
+      "loop": true
+    },
+    {
+      "group": "NoSword",
+      "action": "lying",
+      "sheetPath": "Sprites/Player/NoSword/player_nosword_lying_sheet.png",
+      "frames": 2,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 2,
+      "loop": true
+    },
+    {
+      "group": "NoSword",
+      "action": "stand_up",
+      "sheetPath": "Sprites/Player/NoSword/player_nosword_stand_up_sheet.png",
+      "frames": 6,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 5,
+      "loop": false
+    },
+    {
+      "group": "NoSword",
+      "action": "run",
+      "sheetPath": "Sprites/Player/NoSword/player_nosword_run_sheet.png",
+      "frames": 6,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 7,
+      "loop": true
+    },
+    {
+      "group": "NoSword",
+      "action": "dash",
+      "sheetPath": "Sprites/Player/NoSword/player_nosword_dash_sheet.png",
+      "frames": 5,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "group": "NoSword",
+      "action": "heal",
+      "sheetPath": "Sprites/Player/NoSword/player_nosword_heal_sheet.png",
+      "frames": 6,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 5,
+      "loop": false
+    },
+    {
+      "group": "NoSword",
+      "action": "hit",
+      "sheetPath": "Sprites/Player/NoSword/player_nosword_hit_sheet.png",
+      "frames": 4,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 7,
+      "loop": false
+    },
+    {
+      "group": "NoSword",
+      "action": "death",
+      "sheetPath": "Sprites/Player/NoSword/player_nosword_death_sheet.png",
+      "frames": 6,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 5,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "idle",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_idle_sheet.png",
+      "frames": 4,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 4,
+      "loop": true
+    },
+    {
+      "group": "WithSword",
+      "action": "run",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_run_sheet.png",
+      "frames": 6,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 7,
+      "loop": true
+    },
+    {
+      "group": "WithSword",
+      "action": "dash",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_dash_sheet.png",
+      "frames": 5,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "attack_draw_slash1",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_attack_draw_slash1_sheet.png",
+      "frames": 6,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "attack_slash2_r2l",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_attack_slash2_r2l_sheet.png",
+      "frames": 5,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 13,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "attack_slash3_l2r",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_attack_slash3_l2r_sheet.png",
+      "frames": 5,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 13,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "attack_sheathe",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_attack_sheathe_sheet.png",
+      "frames": 5,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "heal",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_heal_sheet.png",
+      "frames": 6,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 5,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "hit",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_hit_sheet.png",
+      "frames": 4,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 7,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "death",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_death_sheet.png",
+      "frames": 6,
+      "cellWidth": 864,
+      "cellHeight": 896,
+      "fps": 5,
+      "loop": false
+    }
+  ]
+}

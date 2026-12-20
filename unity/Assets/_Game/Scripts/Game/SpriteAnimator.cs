@@ -1,86 +1,48 @@
-// Phát clip sprite theo thời gian thực của game (bị hit-stop làm khựng), bắn sự kiện theo khung.
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
-namespace Torments.Game
+/// <summary>Phát clip sprite lên SpriteRenderer. Không dùng Animator để code gameplay đọc được Frame/Finished trực tiếp.</summary>
+[RequireComponent(typeof(SpriteRenderer))]
+public class SpriteAnimator : MonoBehaviour
 {
-    [RequireComponent(typeof(SpriteRenderer))]
-    public class SpriteAnimator : MonoBehaviour, IHeroAnim
+    public SpriteClipSet set;
+    SpriteRenderer _sr;
+    SpriteClipSet.Clip _cur;
+    float _t;
+
+    public string Current { get; private set; }
+    public int Frame { get; private set; }
+    public bool Finished { get; private set; }
+    public int FrameCount => _cur != null ? _cur.sprites.Length : 0;
+
+    void Awake() { _sr = GetComponent<SpriteRenderer>(); }
+
+    public void Play(string clipName, bool restart = false)
     {
-        public List<SpriteClipSet> sets = new List<SpriteClipSet>();
-        public float speed { get; set; } = 1f;
-
-        public event Action<string> OnEvent;      // tên sự kiện (hitbox_on, cancel_window...)
-        public event Action<string> OnFinished;   // clip không lặp đã chạy hết
-
-        SpriteRenderer _sr;
-        SpriteClip _clip;
-        int _frame;
-        float _t;
-        bool _done;
-
-        public string Current => _clip != null ? _clip.name : null;
-        public bool Done => _done;
-        public float Normalized
+        if (!restart && Current == clipName) return;
+        var c = set.Get(clipName);
+        if (c == null || c.sprites == null || c.sprites.Length == 0)
         {
-            get
-            {
-                if (_clip == null) return 1;
-                float len = _clip.Length, el = _t;
-                for (int i = 0; i < _frame; i++) el += _clip.durations[i];
-                return len > 0 ? Mathf.Clamp01(el / len) : 1;
-            }
+            Debug.LogWarning("Missing clip: " + clipName);
+            return;
         }
+        _cur = c;
+        Current = clipName;
+        _t = 0f;
+        Frame = 0;
+        Finished = false;
+        if (_sr == null) _sr = GetComponent<SpriteRenderer>();
+        _sr.sprite = c.sprites[0];
+    }
 
-        void Awake() { _sr = GetComponent<SpriteRenderer>(); }
-
-        public bool Has(string clipName) => SpriteClipSet.Find(sets, clipName) != null;
-
-        public float ClipLength(string clipName) { var c = SpriteClipSet.Find(sets, clipName); return c != null ? c.Length : 0f; }
-
-        /// Chạy clip. restart=false: nếu đang chạy đúng clip đó thì giữ nguyên.
-        public bool Play(string clipName, bool restart = false)
-        {
-            if (!restart && _clip != null && _clip.name == clipName) return true;
-            var c = SpriteClipSet.Find(sets, clipName);
-            if (c == null || c.frames == null || c.frames.Length == 0) return false;
-            _clip = c; _frame = 0; _t = 0; _done = false;
-            Apply();
-            Fire(0);
-            return true;
-        }
-
-        public void Tick(float dt)
-        {
-            if (_clip == null || _done) return;
-            _t += dt * speed;
-            while (!_done && _t >= Dur(_frame))
-            {
-                _t -= Dur(_frame);
-                _frame++;
-                if (_frame >= _clip.frames.Length)
-                {
-                    if (_clip.loop) { _frame = 0; }
-                    else { _frame = _clip.frames.Length - 1; _done = true; Apply(); OnFinished?.Invoke(_clip.name); return; }
-                }
-                Apply();
-                Fire(_frame);
-            }
-        }
-
-        float Dur(int i)
-        {
-            if (_clip.durations == null || i >= _clip.durations.Length) return 0.1f;
-            return Mathf.Max(0.001f, _clip.durations[i]);
-        }
-
-        void Apply() { if (_sr != null) _sr.sprite = _clip.frames[_frame]; }
-
-        void Fire(int frame)
-        {
-            if (_clip.events == null) return;
-            foreach (var e in _clip.events) if (e.frame == frame) OnEvent?.Invoke(e.name);
-        }
+    void Update()
+    {
+        if (_cur == null) return;
+        _t += Time.deltaTime;
+        int n = _cur.sprites.Length;
+        int f = Mathf.FloorToInt(_t * _cur.fps);
+        if (_cur.loop) f %= n;
+        else if (f >= n) { f = n - 1; Finished = true; }
+        Frame = f;
+        _sr.sprite = _cur.sprites[f];
     }
 }

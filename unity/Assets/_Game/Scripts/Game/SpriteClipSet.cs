@@ -1,56 +1,31 @@
-// Dữ liệu clip sprite của một thực thể, sinh từ <entity>.frames.json bởi editor (DerivedArtImporter).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Torments.Game
+/// <summary>Bộ clip sprite (đã cắt sẵn từ sprite sheet) — tên dạng "sword/idle", "nosword/stand_up".</summary>
+public class SpriteClipSet : ScriptableObject
 {
     [Serializable]
-    public class SpriteClipEvent
-    {
-        public int frame;       // sự kiện bắn khi khung này bắt đầu
-        public string name;
-    }
-
-    [Serializable]
-    public class SpriteClip
+    public class Clip
     {
         public string name;
+        public Sprite[] sprites;
+        public float fps = 8f;
         public bool loop;
-        public Sprite[] frames;
-        public float[] durations;
-        public SpriteClipEvent[] events;
-
-        public float Length
-        {
-            get { float t = 0; if (durations != null) foreach (var d in durations) t += d; return t; }
-        }
     }
 
-    [CreateAssetMenu(menuName = "Torments/Sprite Clip Set")]
-    public class SpriteClipSet : ScriptableObject
+    public List<Clip> clips = new List<Clip>();
+
+    Dictionary<string, Clip> _map;
+
+    public Clip Get(string clipName)
     {
-        public string entity;
-        public List<SpriteClip> clips = new List<SpriteClip>();
-
-        Dictionary<string, SpriteClip> _map;
-
-        public SpriteClip Get(string clipName)
+        if (_map == null)
         {
-            if (_map == null || _map.Count != clips.Count)
-            {
-                _map = new Dictionary<string, SpriteClip>();
-                foreach (var c in clips) if (c != null && !string.IsNullOrEmpty(c.name)) _map[c.name] = c;
-            }
-            _map.TryGetValue(clipName, out var r);
-            return r;
+            _map = new Dictionary<string, Clip>();
+            foreach (var c in clips) _map[c.name] = c;
         }
-
-        public static SpriteClip Find(IList<SpriteClipSet> sets, string clipName)
-        {
-            if (sets == null) return null;
-            foreach (var s in sets) { if (s == null) continue; var c = s.Get(clipName); if (c != null) return c; }
-            return null;
-        }
+        _map.TryGetValue(clipName, out var clip);
+        return clip;
     }
 }

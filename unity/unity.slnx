@@ -1,5 +1,0 @@
-﻿<Solution>
-  <Project Path="Torments.Game.csproj" />
-  <Project Path="Torments.Core.csproj" />
-  <Project Path="Torments.Editor.csproj" />
-</Solution>

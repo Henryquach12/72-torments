@@ -1,50 +1,61 @@
-// Gộp input bàn phím (khi test trên máy) và nút cảm ứng (TouchControls) thành một trạng thái mỗi khung.
 using UnityEngine;
 
-namespace Torments.Game
+/// <summary>Bàn phím (PC) + nút cảm ứng (Android) gộp một chỗ. Gọi Tick() mỗi frame trước Player.</summary>
+public static class GameInput
 {
-    public enum Btn { Jump, Attack, Dash, Block, Skill, Flask, Swap, Bag, Pause, Count }
+    public static float Move;
+    public static bool AttackDown, DashDown, HealDown, RestartDown;
 
-    public static class GameInput
+    public enum Btn { Left, Right, Attack, Dash, Heal }
+    public static bool ShowTouch => Input.touchSupported;
+
+    static readonly bool[] _held = new bool[5];
+    static readonly bool[] _prev = new bool[5];
+
+    /// <summary>Hình chữ nhật nút (toạ độ pixel, gốc trên-trái).</summary>
+    public static Rect Rect(Btn b)
     {
-        public static float MoveX;           // -1..1
-        static readonly bool[] _held = new bool[(int)Btn.Count];
-        static readonly bool[] _prev = new bool[(int)Btn.Count];
-        static readonly bool[] _touch = new bool[(int)Btn.Count];
-        static float _touchMove;
-        static int _frame = -1;
-
-        // TouchControls gọi mỗi khung trước khi người chơi đọc.
-        public static void SetTouch(Btn b, bool held) { _touch[(int)b] = held; }
-        public static void SetTouchMove(float x) { _touchMove = x; }
-
-        static void Refresh()
+        float u = Screen.height / 720f, W = Screen.width, H = Screen.height;
+        switch (b)
         {
-            if (_frame == Time.frameCount) return;
-            _frame = Time.frameCount;
-            for (int i = 0; i < _held.Length; i++) _prev[i] = _held[i];
+            case Btn.Left:   return new Rect(40 * u, H - 170 * u, 130 * u, 130 * u);
+            case Btn.Right:  return new Rect(190 * u, H - 170 * u, 130 * u, 130 * u);
+            case Btn.Attack: return new Rect(W - 210 * u, H - 220 * u, 170 * u, 170 * u);
+            case Btn.Dash:   return new Rect(W - 380 * u, H - 150 * u, 120 * u, 120 * u);
+            default:         return new Rect(W - 330 * u, H - 290 * u, 100 * u, 100 * u);
+        }
+    }
 
-            float kx = 0;
-            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) kx -= 1;
-            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) kx += 1;
-            MoveX = Mathf.Abs(_touchMove) > Mathf.Abs(kx) ? _touchMove : kx;
+    public static bool Held(Btn b) => _held[(int)b];
 
-            Set(Btn.Jump, Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow));
-            Set(Btn.Attack, Input.GetKey(KeyCode.J) || Input.GetMouseButton(0) && !TouchControls.Active);
-            Set(Btn.Dash, Input.GetKey(KeyCode.K) || Input.GetKey(KeyCode.LeftShift));
-            Set(Btn.Block, Input.GetKey(KeyCode.L));
-            Set(Btn.Skill, Input.GetKey(KeyCode.U));
-            Set(Btn.Flask, Input.GetKey(KeyCode.H));
-            Set(Btn.Swap, Input.GetKey(KeyCode.Q));
-            Set(Btn.Bag, Input.GetKey(KeyCode.Tab) || Input.GetKey(KeyCode.I));
-            Set(Btn.Pause, Input.GetKey(KeyCode.Escape) || Input.GetKey(KeyCode.P));
+    public static void Tick()
+    {
+        for (int i = 0; i < _held.Length; i++) { _prev[i] = _held[i]; _held[i] = false; }
+
+        if (ShowTouch)
+        {
+            for (int t = 0; t < Input.touchCount; t++)
+            {
+                var tc = Input.GetTouch(t);
+                if (tc.phase == TouchPhase.Ended || tc.phase == TouchPhase.Canceled) continue;
+                var p = new Vector2(tc.position.x, Screen.height - tc.position.y);
+                for (int i = 0; i < _held.Length; i++)
+                    if (Rect((Btn)i).Contains(p)) _held[i] = true;
+            }
         }
 
-        static void Set(Btn b, bool key) { _held[(int)b] = key || _touch[(int)b]; }
+        float mv = 0f;
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) || _held[(int)Btn.Left]) mv -= 1f;
+        if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) || _held[(int)Btn.Right]) mv += 1f;
+        Move = mv;
 
-        public static bool Held(Btn b) { Refresh(); return _held[(int)b]; }
-        public static bool Pressed(Btn b) { Refresh(); return _held[(int)b] && !_prev[(int)b]; }
-        public static bool Released(Btn b) { Refresh(); return !_held[(int)b] && _prev[(int)b]; }
-        public static float Move { get { Refresh(); return MoveX; } }
+        AttackDown = Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Z) || Edge(Btn.Attack);
+        DashDown = Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.LeftShift)
+                   || Input.GetKeyDown(KeyCode.Space) || Edge(Btn.Dash);
+        HealDown = Input.GetKeyDown(KeyCode.H) || Input.GetKeyDown(KeyCode.C) || Input.GetKeyDown(KeyCode.E) || Edge(Btn.Heal);
+        RestartDown = Input.GetKeyDown(KeyCode.R) || (ShowTouch && Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
+                      || Input.GetKeyDown(KeyCode.Return);
     }
+
+    static bool Edge(Btn b) => _held[(int)b] && !_prev[(int)b];
 }

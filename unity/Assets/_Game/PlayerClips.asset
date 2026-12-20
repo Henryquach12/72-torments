@@ -1,0 +1,178 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73a2a5e4e867a540aa66cdf03846e21, type: 3}
+  m_Name: PlayerClips
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteClipSet
+  clips:
+  - name: nosword/dash
+    sprites:
+    - {fileID: 8010726197243845763, guid: 0f7768bc2b85c964aaa3189061b264b6, type: 3}
+    - {fileID: 1389476833372346635, guid: 0f7768bc2b85c964aaa3189061b264b6, type: 3}
+    - {fileID: -4676812984136152329, guid: 0f7768bc2b85c964aaa3189061b264b6, type: 3}
+    - {fileID: -3166713645191668575, guid: 0f7768bc2b85c964aaa3189061b264b6, type: 3}
+    - {fileID: 4575987145005724614, guid: 0f7768bc2b85c964aaa3189061b264b6, type: 3}
+    fps: 10
+    loop: 0
+  - name: nosword/death
+    sprites:
+    - {fileID: 6662612118828672760, guid: 948af28f39f7d2e49a1702fd1a1a054c, type: 3}
+    - {fileID: 5442990654743170895, guid: 948af28f39f7d2e49a1702fd1a1a054c, type: 3}
+    - {fileID: 2898262675153075129, guid: 948af28f39f7d2e49a1702fd1a1a054c, type: 3}
+    - {fileID: 7839389323813664514, guid: 948af28f39f7d2e49a1702fd1a1a054c, type: 3}
+    - {fileID: 6974374732418831458, guid: 948af28f39f7d2e49a1702fd1a1a054c, type: 3}
+    - {fileID: -1541527884262043243, guid: 948af28f39f7d2e49a1702fd1a1a054c, type: 3}
+    fps: 5
+    loop: 0
+  - name: nosword/heal
+    sprites:
+    - {fileID: 5706945919294963449, guid: 41f5699f0f5990b4a8bf9809a6a3b2da, type: 3}
+    - {fileID: 8414354865543298092, guid: 41f5699f0f5990b4a8bf9809a6a3b2da, type: 3}
+    - {fileID: 3080948694009868090, guid: 41f5699f0f5990b4a8bf9809a6a3b2da, type: 3}
+    - {fileID: -2474516173072214851, guid: 41f5699f0f5990b4a8bf9809a6a3b2da, type: 3}
+    - {fileID: -5932992926147808475, guid: 41f5699f0f5990b4a8bf9809a6a3b2da, type: 3}
+    - {fileID: -5549269088258225340, guid: 41f5699f0f5990b4a8bf9809a6a3b2da, type: 3}
+    fps: 5
+    loop: 0
+  - name: nosword/hit
+    sprites:
+    - {fileID: 1948207175275615628, guid: 4cf797d068c3ea848801c9843d6c5d40, type: 3}
+    - {fileID: -3754504787071435959, guid: 4cf797d068c3ea848801c9843d6c5d40, type: 3}
+    - {fileID: 1345112204078906561, guid: 4cf797d068c3ea848801c9843d6c5d40, type: 3}
+    - {fileID: 8703002384058902369, guid: 4cf797d068c3ea848801c9843d6c5d40, type: 3}
+    fps: 7
+    loop: 0
+  - name: nosword/idle
+    sprites:
+    - {fileID: -2690959552950769888, guid: 712ae385f3b26d24d91b71d60e0c2b51, type: 3}
+    - {fileID: 1322171259704148400, guid: 712ae385f3b26d24d91b71d60e0c2b51, type: 3}
+    - {fileID: 7739858022168491468, guid: 712ae385f3b26d24d91b71d60e0c2b51, type: 3}
+    - {fileID: 6473972788145824620, guid: 712ae385f3b26d24d91b71d60e0c2b51, type: 3}
+    fps: 4
+    loop: 1
+  - name: nosword/lying
+    sprites:
+    - {fileID: -2559271905570564184, guid: 4e2b1ead3d62b224d88fdd1587c8aa25, type: 3}
+    - {fileID: -804000597957328159, guid: 4e2b1ead3d62b224d88fdd1587c8aa25, type: 3}
+    fps: 2
+    loop: 1
+  - name: nosword/run
+    sprites:
+    - {fileID: 7007605362025598828, guid: b1dc784f59fd033488879c89cfb0b874, type: 3}
+    - {fileID: -3106885426084368454, guid: b1dc784f59fd033488879c89cfb0b874, type: 3}
+    - {fileID: -1468474463336448866, guid: b1dc784f59fd033488879c89cfb0b874, type: 3}
+    - {fileID: -7703667902656870712, guid: b1dc784f59fd033488879c89cfb0b874, type: 3}
+    - {fileID: 1980249534574136840, guid: b1dc784f59fd033488879c89cfb0b874, type: 3}
+    - {fileID: -4043398842525561547, guid: b1dc784f59fd033488879c89cfb0b874, type: 3}
+    fps: 7
+    loop: 1
+  - name: nosword/stand_up
+    sprites:
+    - {fileID: -2558639769334780224, guid: 74774f0b477b58146aa879f815f08a8b, type: 3}
+    - {fileID: -3360034339936795890, guid: 74774f0b477b58146aa879f815f08a8b, type: 3}
+    - {fileID: 8595693460443323273, guid: 74774f0b477b58146aa879f815f08a8b, type: 3}
+    - {fileID: -5617486060396138479, guid: 74774f0b477b58146aa879f815f08a8b, type: 3}
+    - {fileID: -4760639897378284988, guid: 74774f0b477b58146aa879f815f08a8b, type: 3}
+    - {fileID: -5058685211414813876, guid: 74774f0b477b58146aa879f815f08a8b, type: 3}
+    fps: 5
+    loop: 0
+  - name: sword/attack_draw_slash1
+    sprites:
+    - {fileID: 2670451697760420694, guid: d49a96c0f2e29d04ab06a037ae6c07f0, type: 3}
+    - {fileID: 2722683089829819480, guid: d49a96c0f2e29d04ab06a037ae6c07f0, type: 3}
+    - {fileID: -177915894130647336, guid: d49a96c0f2e29d04ab06a037ae6c07f0, type: 3}
+    - {fileID: -7058622021922316820, guid: d49a96c0f2e29d04ab06a037ae6c07f0, type: 3}
+    - {fileID: -6668649006734580377, guid: d49a96c0f2e29d04ab06a037ae6c07f0, type: 3}
+    - {fileID: -4853195946110153940, guid: d49a96c0f2e29d04ab06a037ae6c07f0, type: 3}
+    fps: 12
+    loop: 0
+  - name: sword/attack_sheathe
+    sprites:
+    - {fileID: 6853093729792724621, guid: d3f6804cd405ff84c86d93f7ee0f815c, type: 3}
+    - {fileID: 4338506959606001208, guid: d3f6804cd405ff84c86d93f7ee0f815c, type: 3}
+    - {fileID: 8517980241979282950, guid: d3f6804cd405ff84c86d93f7ee0f815c, type: 3}
+    - {fileID: -5127451343683040759, guid: d3f6804cd405ff84c86d93f7ee0f815c, type: 3}
+    - {fileID: -5305934023951846069, guid: d3f6804cd405ff84c86d93f7ee0f815c, type: 3}
+    fps: 10
+    loop: 0
+  - name: sword/attack_slash2_r2l
+    sprites:
+    - {fileID: -6876271494753610998, guid: 68f6733c5a78e3c4593683b458d7be70, type: 3}
+    - {fileID: 8192136993490837597, guid: 68f6733c5a78e3c4593683b458d7be70, type: 3}
+    - {fileID: -1640699620947682073, guid: 68f6733c5a78e3c4593683b458d7be70, type: 3}
+    - {fileID: -5620748550360106972, guid: 68f6733c5a78e3c4593683b458d7be70, type: 3}
+    - {fileID: 7304069075306536493, guid: 68f6733c5a78e3c4593683b458d7be70, type: 3}
+    fps: 13
+    loop: 0
+  - name: sword/attack_slash3_l2r
+    sprites:
+    - {fileID: -8921251736086383879, guid: 489590d6222ce5d449d0cb3ef7684760, type: 3}
+    - {fileID: 1866682177934883638, guid: 489590d6222ce5d449d0cb3ef7684760, type: 3}
+    - {fileID: -4806137113382248472, guid: 489590d6222ce5d449d0cb3ef7684760, type: 3}
+    - {fileID: -8401007215707989789, guid: 489590d6222ce5d449d0cb3ef7684760, type: 3}
+    - {fileID: 5791116734104614638, guid: 489590d6222ce5d449d0cb3ef7684760, type: 3}
+    fps: 13
+    loop: 0
+  - name: sword/dash
+    sprites:
+    - {fileID: 8010726197243845763, guid: 27a394b752ac3ca4897dfdedceb3a24e, type: 3}
+    - {fileID: 1389476833372346635, guid: 27a394b752ac3ca4897dfdedceb3a24e, type: 3}
+    - {fileID: -4676812984136152329, guid: 27a394b752ac3ca4897dfdedceb3a24e, type: 3}
+    - {fileID: -3166713645191668575, guid: 27a394b752ac3ca4897dfdedceb3a24e, type: 3}
+    - {fileID: 4575987145005724614, guid: 27a394b752ac3ca4897dfdedceb3a24e, type: 3}
+    fps: 10
+    loop: 0
+  - name: sword/death
+    sprites:
+    - {fileID: 6662612118828672760, guid: 697b75db0fb14fa45b3717d1906240f3, type: 3}
+    - {fileID: 5442990654743170895, guid: 697b75db0fb14fa45b3717d1906240f3, type: 3}
+    - {fileID: 2898262675153075129, guid: 697b75db0fb14fa45b3717d1906240f3, type: 3}
+    - {fileID: 7839389323813664514, guid: 697b75db0fb14fa45b3717d1906240f3, type: 3}
+    - {fileID: 6974374732418831458, guid: 697b75db0fb14fa45b3717d1906240f3, type: 3}
+    - {fileID: -1541527884262043243, guid: 697b75db0fb14fa45b3717d1906240f3, type: 3}
+    fps: 5
+    loop: 0
+  - name: sword/heal
+    sprites:
+    - {fileID: 5706945919294963449, guid: b95ce41b80518c248aa8cea06f299a6e, type: 3}
+    - {fileID: 8414354865543298092, guid: b95ce41b80518c248aa8cea06f299a6e, type: 3}
+    - {fileID: 3080948694009868090, guid: b95ce41b80518c248aa8cea06f299a6e, type: 3}
+    - {fileID: -2474516173072214851, guid: b95ce41b80518c248aa8cea06f299a6e, type: 3}
+    - {fileID: -5932992926147808475, guid: b95ce41b80518c248aa8cea06f299a6e, type: 3}
+    - {fileID: -5549269088258225340, guid: b95ce41b80518c248aa8cea06f299a6e, type: 3}
+    fps: 5
+    loop: 0
+  - name: sword/hit
+    sprites:
+    - {fileID: 1948207175275615628, guid: 2933ef87a5764f8469a3b5aaf0c8df2a, type: 3}
+    - {fileID: -3754504787071435959, guid: 2933ef87a5764f8469a3b5aaf0c8df2a, type: 3}
+    - {fileID: 1345112204078906561, guid: 2933ef87a5764f8469a3b5aaf0c8df2a, type: 3}
+    - {fileID: 8703002384058902369, guid: 2933ef87a5764f8469a3b5aaf0c8df2a, type: 3}
+    fps: 7
+    loop: 0
+  - name: sword/idle
+    sprites:
+    - {fileID: -2690959552950769888, guid: 517f6a4c710e328429e1ce8967a661b0, type: 3}
+    - {fileID: 1322171259704148400, guid: 517f6a4c710e328429e1ce8967a661b0, type: 3}
+    - {fileID: 7739858022168491468, guid: 517f6a4c710e328429e1ce8967a661b0, type: 3}
+    - {fileID: 6473972788145824620, guid: 517f6a4c710e328429e1ce8967a661b0, type: 3}
+    fps: 4
+    loop: 1
+  - name: sword/run
+    sprites:
+    - {fileID: 7007605362025598828, guid: 7263824e619ddf1409019c04eb0489ff, type: 3}
+    - {fileID: -3106885426084368454, guid: 7263824e619ddf1409019c04eb0489ff, type: 3}
+    - {fileID: -1468474463336448866, guid: 7263824e619ddf1409019c04eb0489ff, type: 3}
+    - {fileID: -7703667902656870712, guid: 7263824e619ddf1409019c04eb0489ff, type: 3}
+    - {fileID: 1980249534574136840, guid: 7263824e619ddf1409019c04eb0489ff, type: 3}
+    - {fileID: -4043398842525561547, guid: 7263824e619ddf1409019c04eb0489ff, type: 3}
+    fps: 7
+    loop: 1

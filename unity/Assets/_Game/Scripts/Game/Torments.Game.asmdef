@@ -1,5 +1,0 @@
-{
-  "name": "Torments.Game",
-  "references": ["Torments.Core"],
-  "autoReferenced": true
-}
