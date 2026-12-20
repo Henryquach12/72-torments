@@ -27,17 +27,17 @@ ANIMATIONS = [
     ("characters/player/no_sword/player_nosword_heal.jpg", "NoSword", "heal", 6, 5, False, "height", 512),
     ("characters/player/no_sword/player_nosword_hit.jpg", "NoSword", "hit", 4, 7, False, "height", 512),
     ("characters/player/no_sword/player_nosword_death.jpg", "NoSword", "death", 6, 5, False, "height", 512),
-    # With-Sword (10/10 Complete) — armed standing height includes greatsword hilt (~604px = 512px boy + 92px hilt)
-    ("characters/player/with_sword/player_sword_idle.jpg", "WithSword", "idle", 4, 4, True, "height", 604),
+    # With-Sword (10/10 Complete) — visually calibrated against 512px hood-top ruler line
+    ("characters/player/with_sword/player_sword_idle.jpg", "WithSword", "idle", 4, 4, True, "height", 616),
     ("characters/player/with_sword/player_sword_run.jpg", "WithSword", "run", 6, 7, True, "height", 600),
-    ("characters/player/with_sword/player_sword_dash.jpg", "WithSword", "dash", 5, 10, False, "height", 604),
-    ("characters/player/with_sword/player_sword_attack_draw_slash1.jpg", "WithSword", "attack_draw_slash1", 6, 12, False, "height", 812),
+    ("characters/player/with_sword/player_sword_dash.jpg", "WithSword", "dash", 5, 10, False, "height", 616),
+    ("characters/player/with_sword/player_sword_attack_draw_slash1.jpg", "WithSword", "attack_draw_slash1", 6, 12, False, "height", 776),
     ("characters/player/with_sword/player_sword_attack_slash2_r2l.jpg", "WithSword", "attack_slash2_r2l", 5, 13, False, "height", 660),
     ("characters/player/with_sword/player_sword_attack_slash3_l2r.jpg", "WithSword", "attack_slash3_l2r", 5, 13, False, "height", 740),
-    ("characters/player/with_sword/player_sword_attack_sheathe.jpg", "WithSword", "attack_sheathe", 5, 10, False, "height", 604),
-    ("characters/player/with_sword/player_sword_heal.jpg", "WithSword", "heal", 6, 5, False, "height", 604),
-    ("characters/player/with_sword/player_sword_hit.jpg", "WithSword", "hit", 4, 7, False, "height", 604),
-    ("characters/player/with_sword/player_sword_death.jpg", "WithSword", "death", 6, 5, False, "height", 604),
+    ("characters/player/with_sword/player_sword_attack_sheathe.jpg", "WithSword", "attack_sheathe", 5, 10, False, "height", 626),
+    ("characters/player/with_sword/player_sword_heal.jpg", "WithSword", "heal", 6, 5, False, "height", 528),
+    ("characters/player/with_sword/player_sword_hit.jpg", "WithSword", "hit", 4, 7, False, "height", 618),
+    ("characters/player/with_sword/player_sword_death.jpg", "WithSword", "death", 6, 5, False, "height", 634),
 ]
 
 
