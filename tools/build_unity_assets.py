@@ -27,17 +27,17 @@ ANIMATIONS = [
     ("characters/player/no_sword/player_nosword_heal.jpg", "NoSword", "heal", 6, 5, False, "height", 512),
     ("characters/player/no_sword/player_nosword_hit.jpg", "NoSword", "hit", 4, 7, False, "height", 512),
     ("characters/player/no_sword/player_nosword_death.jpg", "NoSword", "death", 6, 5, False, "height", 512),
-    # With-Sword (10/10 Complete) — visually calibrated against 512px hood-top ruler line
-    ("characters/player/with_sword/player_sword_idle.jpg", "WithSword", "idle", 4, 4, True, "height", 616),
+    # With-Sword (10/10 Complete) — pixel-exact calibration to 512px hood-top ruler line
+    ("characters/player/with_sword/player_sword_idle.jpg", "WithSword", "idle", 4, 4, True, "height", 594),
     ("characters/player/with_sword/player_sword_run.jpg", "WithSword", "run", 6, 7, True, "height", 600),
-    ("characters/player/with_sword/player_sword_dash.jpg", "WithSword", "dash", 5, 10, False, "height", 616),
+    ("characters/player/with_sword/player_sword_dash.jpg", "WithSword", "dash", 5, 10, False, "height", 580),
     ("characters/player/with_sword/player_sword_attack_draw_slash1.jpg", "WithSword", "attack_draw_slash1", 6, 12, False, "height", 776),
     ("characters/player/with_sword/player_sword_attack_slash2_r2l.jpg", "WithSword", "attack_slash2_r2l", 5, 13, False, "height", 660),
     ("characters/player/with_sword/player_sword_attack_slash3_l2r.jpg", "WithSword", "attack_slash3_l2r", 5, 13, False, "height", 740),
-    ("characters/player/with_sword/player_sword_attack_sheathe.jpg", "WithSword", "attack_sheathe", 5, 10, False, "height", 626),
+    ("characters/player/with_sword/player_sword_attack_sheathe.jpg", "WithSword", "attack_sheathe", 5, 10, False, "height", 592),
     ("characters/player/with_sword/player_sword_heal.jpg", "WithSword", "heal", 6, 5, False, "height", 528),
-    ("characters/player/with_sword/player_sword_hit.jpg", "WithSword", "hit", 4, 7, False, "height", 618),
-    ("characters/player/with_sword/player_sword_death.jpg", "WithSword", "death", 6, 5, False, "height", 634),
+    ("characters/player/with_sword/player_sword_hit.jpg", "WithSword", "hit", 4, 7, False, "height", 582),
+    ("characters/player/with_sword/player_sword_death.jpg", "WithSword", "death", 6, 5, False, "height", 594),
 ]
 
 
@@ -294,13 +294,8 @@ def process_animation(
     prefix = "player_nosword" if group == "NoSword" else "player_sword"
 
     sheet_dir = OUT_DIR / "Sprites" / "Player" / group
-    frames_dir = sheet_dir / "Frames" / action
-    previews_dir = OUT_DIR / "Previews"
     sheet_dir.mkdir(parents=True, exist_ok=True)
-    frames_dir.mkdir(parents=True, exist_ok=True)
-    previews_dir.mkdir(parents=True, exist_ok=True)
 
-    gif_frames = []
     for idx, f in enumerate(frames):
         cell = Image.new("RGBA", (cell_w, cell_h), (0, 0, 0, 0))
         ox = (cell_w - f.width) // 2
@@ -308,35 +303,9 @@ def process_animation(
         cell.paste(f, (ox, oy), f)
         sheet.paste(cell, (idx * cell_w, 0), cell)
 
-        frame_path = frames_dir / f"{prefix}_{action}_{idx:02d}.png"
-        cell.save(frame_path, "PNG")
-
-        # Preview GIF frame on dark crimson-tinted backdrop for visibility
-        bg_preview = Image.new("RGBA", (cell_w, cell_h), (42, 24, 34, 255))
-        bg_preview.alpha_composite(cell)
-        # Scale preview down to max 320px height so GIFs are lightweight
-        scale = min(1.0, 320 / cell_h)
-        if scale < 1.0:
-            bg_preview = bg_preview.resize(
-                (max(1, int(cell_w * scale)), max(1, int(cell_h * scale))),
-                Image.NEAREST,
-            )
-        gif_frames.append(bg_preview.convert("P", palette=Image.ADAPTIVE))
-
     sheet_filename = f"{prefix}_{action}_sheet.png"
     sheet_path = sheet_dir / sheet_filename
     sheet.save(sheet_path, "PNG")
-
-    gif_path = previews_dir / f"{prefix}_{action}.gif"
-    duration_ms = int(round(1000 / fps))
-    gif_frames[0].save(
-        gif_path,
-        save_all=True,
-        append_images=gif_frames[1:],
-        duration=duration_ms,
-        loop=0,
-        disposal=2,
-    )
 
     rel_unity_path = f"Sprites/Player/{group}/{sheet_filename}"
     print(f"[OK] {rel_unity_path:58s} | {len(frames)} frames | cell={cell_w}x{cell_h} | {fps}fps")
