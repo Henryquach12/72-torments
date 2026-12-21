@@ -27,14 +27,22 @@ ANIMATIONS = [
     ("characters/player/no_sword/player_nosword_heal.jpg", "NoSword", "heal", 6, 5, False, "height", 512),
     ("characters/player/no_sword/player_nosword_hit.jpg", "NoSword", "hit", 4, 7, False, "height", 512),
     ("characters/player/no_sword/player_nosword_death.jpg", "NoSword", "death", 6, 5, False, "height", 512),
-    # With-Sword (10/10 Complete) — pixel-exact calibration to 512px hood-top ruler line
+    ("characters/player/no_sword/player_nosword_jump.jpg", "NoSword", "jump", 6, 9, False, "height", 512),
+    ("characters/player/no_sword/player_nosword_double_jump.jpg", "NoSword", "double_jump", 4, 10, False, "height", 548),
+    # With-Sword — pixel-exact calibration to 512px hood-top ruler line
     ("characters/player/with_sword/player_sword_idle.jpg", "WithSword", "idle", 4, 4, True, "height", 594),
     ("characters/player/with_sword/player_sword_run.jpg", "WithSword", "run", 6, 7, True, "height", 600),
     ("characters/player/with_sword/player_sword_dash.jpg", "WithSword", "dash", 5, 10, False, "height", 580),
+    ("characters/player/with_sword/player_sword_jump.jpg", "WithSword", "jump", 6, 9, False, "height", 604),
+    ("characters/player/with_sword/player_sword_double_jump.jpg", "WithSword", "double_jump", 4, 10, False, "height", 624),
     ("characters/player/with_sword/player_sword_attack_draw_slash1.jpg", "WithSword", "attack_draw_slash1", 6, 12, False, "height", 776),
     ("characters/player/with_sword/player_sword_attack_slash2_r2l.jpg", "WithSword", "attack_slash2_r2l", 5, 13, False, "height", 660),
     ("characters/player/with_sword/player_sword_attack_slash3_l2r.jpg", "WithSword", "attack_slash3_l2r", 5, 13, False, "height", 740),
     ("characters/player/with_sword/player_sword_attack_sheathe.jpg", "WithSword", "attack_sheathe", 5, 10, False, "height", 592),
+    ("characters/player/with_sword/player_sword_guard_start.jpg", "WithSword", "guard_start", 4, 10, False, "height", 660),
+    ("characters/player/with_sword/player_sword_guard_hold.jpg", "WithSword", "guard_hold", 2, 4, True, "height", 660),
+    ("characters/player/with_sword/player_sword_guard_hit.jpg", "WithSword", "guard_hit", 4, 12, False, "height", 660),
+    ("characters/player/with_sword/player_sword_pickup_corpse.jpg", "WithSword", "pickup_corpse", 7, 6, False, "height", 760),
     ("characters/player/with_sword/player_sword_heal.jpg", "WithSword", "heal", 6, 5, False, "height", 528),
     ("characters/player/with_sword/player_sword_hit.jpg", "WithSword", "hit", 4, 7, False, "height", 582),
     ("characters/player/with_sword/player_sword_death.jpg", "WithSword", "death", 6, 5, False, "height", 594),
@@ -330,7 +338,7 @@ def export_static_assets():
         Image.open(map_file).save(out_png, "PNG")
         print(f"[OK] Maps/{out_png.name}")
 
-    # Standalone Weapon -> Transparent cropped PNG
+    # Standalone Weapon & Props -> Transparent cropped PNG
     weapons_out = OUT_DIR / "Weapons"
     weapons_out.mkdir(parents=True, exist_ok=True)
     sword_src = ASSETS_DIR / "weapons" / "weapon_sword_blood_veined.jpg"
@@ -343,6 +351,19 @@ def export_static_assets():
         out_png = weapons_out / "weapon_sword_blood_veined.png"
         canvas.save(out_png, "PNG")
         print(f"[OK] Weapons/{out_png.name} ({canvas.width}x{canvas.height})")
+
+    props_out = OUT_DIR / "Props"
+    props_out.mkdir(parents=True, exist_ok=True)
+    corpse_src = ASSETS_DIR / "items" / "prop_corpse_with_sword.jpg"
+    if corpse_src.exists():
+        rgba = remove_gray_background(Image.open(corpse_src))
+        trimmed = trim_frame(rgba)
+        pad = 16
+        canvas = Image.new("RGBA", (trimmed.width + pad * 2, trimmed.height + pad * 2), (0, 0, 0, 0))
+        canvas.paste(trimmed, (pad, pad), trimmed)
+        out_png = props_out / "prop_corpse_with_sword.png"
+        canvas.save(out_png, "PNG")
+        print(f"[OK] Props/{out_png.name} ({canvas.width}x{canvas.height})")
 
 
 def main():

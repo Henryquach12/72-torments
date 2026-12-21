@@ -58,9 +58,10 @@ namespace SeventyTwoTorments.Editor
                 return;
             }
 
-            // 1. Configure Maps & Weapons as crisp Point-filtered Single Sprites
+            // 1. Configure Maps, Weapons & Props as crisp Point-filtered Single Sprites
             ConfigureSingleSpritesInFolder($"{rootAssetDir}/Maps", 100);
             ConfigureSingleSpritesInFolder($"{rootAssetDir}/Weapons", manifest.pixelsPerUnit);
+            ConfigureSingleSpritesInFolder($"{rootAssetDir}/Props", manifest.pixelsPerUnit);
 
             // 2. Slice all horizontal sprite sheets and build AnimationClips
             var clipsByGroup = new Dictionary<string, List<(string action, AnimationClip clip)>>();
