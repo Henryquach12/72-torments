@@ -223,36 +223,6 @@
     },
     {
       "group": "WithSword",
-      "action": "guard_start",
-      "sheetPath": "Sprites/Player/WithSword/player_sword_guard_start_sheet.png",
-      "frames": 4,
-      "cellWidth": 864,
-      "cellHeight": 896,
-      "fps": 10,
-      "loop": false
-    },
-    {
-      "group": "WithSword",
-      "action": "guard_hold",
-      "sheetPath": "Sprites/Player/WithSword/player_sword_guard_hold_sheet.png",
-      "frames": 2,
-      "cellWidth": 864,
-      "cellHeight": 896,
-      "fps": 4,
-      "loop": true
-    },
-    {
-      "group": "WithSword",
-      "action": "guard_hit",
-      "sheetPath": "Sprites/Player/WithSword/player_sword_guard_hit_sheet.png",
-      "frames": 4,
-      "cellWidth": 864,
-      "cellHeight": 896,
-      "fps": 12,
-      "loop": false
-    },
-    {
-      "group": "WithSword",
       "action": "pickup_corpse",
       "sheetPath": "Sprites/Player/WithSword/player_sword_pickup_corpse_sheet.png",
       "frames": 7,
@@ -263,12 +233,46 @@
     },
     {
       "group": "WithSword",
-      "action": "guard_end",
-      "sheetPath": "Sprites/Player/WithSword/player_sword_guard_end_sheet.png",
-      "frames": 4,
-      "cellWidth": 864,
+      "action": "combo_1_slash",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_combo_1_slash_sheet.png",
+      "frames": 7,
+      "columns": 4,
+      "cellWidth": 1024,
       "cellHeight": 896,
-      "fps": 10,
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "combo_2_attack",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_combo_2_attack_sheet.png",
+      "frames": 10,
+      "columns": 4,
+      "cellWidth": 1024,
+      "cellHeight": 896,
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "combo_3_attack",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_combo_3_attack_sheet.png",
+      "frames": 14,
+      "columns": 4,
+      "cellWidth": 1024,
+      "cellHeight": 896,
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "combo_continuous",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_combo_continuous_sheet.png",
+      "frames": 15,
+      "columns": 4,
+      "cellWidth": 1024,
+      "cellHeight": 896,
+      "fps": 12,
       "loop": false
     }
   ]

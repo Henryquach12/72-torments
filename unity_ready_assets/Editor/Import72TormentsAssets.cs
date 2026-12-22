@@ -25,6 +25,7 @@ namespace SeventyTwoTorments.Editor
             public string action;
             public string sheetPath;
             public int frames;
+            public int columns; // frames per row, read left to right then top to bottom; 0 = one single row
             public int cellWidth;
             public int cellHeight;
             public int fps;
@@ -150,13 +151,19 @@ namespace SeventyTwoTorments.Editor
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
 
+            int columns = entry.columns > 0 ? entry.columns : entry.frames;
+            int rows = Mathf.CeilToInt(entry.frames / (float)columns);
+
             var metas = new SpriteMetaData[entry.frames];
             for (int i = 0; i < entry.frames; i++)
             {
+                int column = i % columns;
+                int rowFromBottom = rows - 1 - i / columns; // Unity measures y from the bottom of the texture
+
                 metas[i] = new SpriteMetaData
                 {
                     name = $"{entry.action}_{i:D2}",
-                    rect = new Rect(i * entry.cellWidth, 0, entry.cellWidth, entry.cellHeight),
+                    rect = new Rect(column * entry.cellWidth, rowFromBottom * entry.cellHeight, entry.cellWidth, entry.cellHeight),
                     alignment = (int)SpriteAlignment.BottomCenter,
                     pivot = new Vector2(0.5f, 0f)
                 };
@@ -207,22 +214,26 @@ namespace SeventyTwoTorments.Editor
 
         private static void BuildAnimatorController(string controllerPath, List<(string action, AnimationClip clip)> clips)
         {
-            if (File.Exists(Path.GetFullPath(controllerPath)))
-                AssetDatabase.DeleteAsset(controllerPath);
-
-            AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+            // Keep an existing controller: transitions and parameters made by hand live in it,
+            // and the scene links to it. Only states that are missing get added.
+            AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath);
+            bool isNew = controller == null;
+            if (isNew)
+                controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
             AnimatorStateMachine sm = controller.layers[0].stateMachine;
 
             AnimatorState defaultState = null;
             for (int i = 0; i < clips.Count; i++)
             {
                 var (action, clip) = clips[i];
+                if (sm.states.Any(s => s.state.name == action)) continue;
+
                 AnimatorState state = sm.AddState(action, new Vector3(260, i * 65, 0));
                 state.motion = clip;
                 if (action == "idle") defaultState = state;
             }
 
-            if (defaultState != null)
+            if (isNew && defaultState != null)
                 sm.defaultState = defaultState;
 
             EditorUtility.SetDirty(controller);
