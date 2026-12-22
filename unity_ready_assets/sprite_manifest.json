@@ -274,6 +274,39 @@
       "cellHeight": 896,
       "fps": 12,
       "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "plunge_start",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_plunge_start_sheet.png",
+      "frames": 2,
+      "columns": 2,
+      "cellWidth": 1024,
+      "cellHeight": 896,
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "group": "WithSword",
+      "action": "plunge_fall",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_plunge_fall_sheet.png",
+      "frames": 2,
+      "columns": 2,
+      "cellWidth": 1024,
+      "cellHeight": 896,
+      "fps": 12,
+      "loop": true
+    },
+    {
+      "group": "WithSword",
+      "action": "plunge_land",
+      "sheetPath": "Sprites/Player/WithSword/player_sword_plunge_land_sheet.png",
+      "frames": 7,
+      "columns": 4,
+      "cellWidth": 1024,
+      "cellHeight": 896,
+      "fps": 12,
+      "loop": false
     }
   ]
 }
